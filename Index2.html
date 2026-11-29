@@ -1,0 +1,1868 @@
+<!doctype html>
+<html lang="en" class="scroll-smooth">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Aldi Daim Fauzan | Data Scientist &amp; Business Data Analyst</title>
+    <meta
+      name="description"
+      content="Aldi Daim Fauzan is a Data Science graduate (GPA 3.92) working as a Business Data Analyst, focused on Python, SQL, data analytics, menu engineering, computer vision, NLP, and AI."
+    />
+    <link rel="canonical" href="https://porto-aldi.vercel.app/" />
+    <meta property="og:title" content="Aldi Daim Fauzan | Data Scientist &amp; Business Data Analyst" />
+    <meta
+      property="og:description"
+      content="Portfolio of Aldi Daim Fauzan, Data Science graduate (GPA 3.92) and Business Data Analyst working with Python, SQL, analytics, computer vision, NLP, and AI."
+    />
+    <meta property="og:url" content="https://porto-aldi.vercel.app/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Aldi Daim Fauzan" />
+    <meta
+      property="og:image"
+      content="https://porto-aldi.vercel.app/src/img/profile-grad.jpg"
+    />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Aldi Daim Fauzan | Data Scientist &amp; Business Data Analyst" />
+    <meta
+      name="twitter:description"
+      content="Portfolio of Aldi Daim Fauzan, Data Science graduate (GPA 3.92) and Business Data Analyst working with Python, SQL, analytics, computer vision, NLP, and AI."
+    />
+    <meta
+      name="twitter:image"
+      content="https://porto-aldi.vercel.app/src/img/profile-grad.jpg"
+    />
+
+    <link href="./dist/output.css" rel="stylesheet" />
+
+    <!-- Google Font -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "ProfilePage",
+        "name": "Aldi Daim Fauzan | Data Scientist & Business Data Analyst",
+        "url": "https://porto-aldi.vercel.app/",
+        "mainEntity": {
+          "@type": "Person",
+          "name": "Aldi Daim Fauzan",
+          "jobTitle": "Business Data Analyst",
+          "worksFor": { "@type": "Organization", "name": "Vicaris" },
+          "alumniOf": {
+            "@type": "CollegeOrUniversity",
+            "name": "Universitas Logistik dan Bisnis Internasional (ULBI)"
+          },
+          "url": "https://porto-aldi.vercel.app/",
+          "sameAs": [
+            "https://www.linkedin.com/in/aldidaim",
+            "https://github.com/aldidaim21",
+            "https://medium.com/@aldidaimfauzan15"
+          ],
+          "knowsAbout": [
+            "Data Science",
+            "Data Analytics",
+            "Business Analytics",
+            "Menu Engineering",
+            "Machine Learning",
+            "Artificial Intelligence",
+            "Computer Vision",
+            "Python",
+            "SQL",
+            "Web Scraping",
+            "Natural Language Processing",
+            "YOLOv8",
+            "TensorFlow",
+            "Streamlit",
+            "Gemini AI"
+          ]
+        }
+      }
+    </script>
+
+    <script>
+      // Logo fallback: shows the name as text if the image file is missing
+      function logoFallback(img) {
+        const span = document.createElement("span");
+        span.className = "logo-fallback";
+        span.textContent = img.alt;
+        img.replaceWith(span);
+      }
+    </script>
+
+    <style>
+      :root {
+        --blue-950: #172554;
+        --blue-600: #2563eb;
+        --gold: #f5b82e;
+      }
+      body {
+        font-family: "Inter", sans-serif;
+      }
+
+      /* ---------- Scroll progress bar ---------- */
+      #progress {
+        position: fixed;
+        top: 0;
+        left: 0;
+        height: 3px;
+        width: 0;
+        z-index: 60;
+        background: linear-gradient(90deg, #2563eb, #7c3aed, #f5b82e);
+      }
+
+      /* ---------- Navbar ---------- */
+      #navbar {
+        background: transparent;
+      }
+      #navbar.scrolled {
+        background: rgba(255, 255, 255, 0.92);
+        backdrop-filter: blur(10px);
+        box-shadow: 0 1px 20px rgba(0, 0, 0, 0.08);
+      }
+      .nav-link {
+        color: #475569;
+        font-weight: 500;
+        font-size: 0.95rem;
+        transition: color 0.2s;
+        position: relative;
+      }
+      .nav-link::after {
+        content: "";
+        position: absolute;
+        bottom: -4px;
+        left: 0;
+        width: 0;
+        height: 2px;
+        background: #2563eb;
+        transition: width 0.2s;
+      }
+      .nav-link:hover {
+        color: #2563eb;
+      }
+      .nav-link:hover::after {
+        width: 100%;
+      }
+
+      /* ---------- Badges ---------- */
+      .badge {
+        display: inline-block;
+        padding: 4px 12px;
+        border-radius: 9999px;
+        background: #eff6ff;
+        color: #1d4ed8;
+        font-size: 0.75rem;
+        font-weight: 600;
+      }
+      .modal-img {
+        width: 100%;
+        height: 160px;
+        object-fit: cover;
+        border-radius: 12px;
+      }
+      .mobile-link {
+        color: #1e293b;
+        font-weight: 600;
+        transition: color 0.2s;
+      }
+      .mobile-link:hover {
+        color: #2563eb;
+      }
+      .project-card {
+        cursor: pointer;
+      }
+      .pub-card:hover {
+        transform: translateY(-4px);
+        box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+      }
+      .pub-card {
+        transition: transform 0.3s, box-shadow 0.3s;
+      }
+
+      /* ---------- Reveal on scroll ---------- */
+      .reveal {
+        opacity: 0;
+        transform: translateY(32px);
+        transition: opacity 0.8s cubic-bezier(0.2, 0.7, 0.2, 1),
+          transform 0.8s cubic-bezier(0.2, 0.7, 0.2, 1);
+        transition-delay: var(--d, 0s);
+      }
+      .reveal.left {
+        transform: translateX(-40px);
+      }
+      .reveal.right {
+        transform: translateX(40px);
+      }
+      .reveal.zoom {
+        transform: scale(0.92);
+      }
+      .reveal.in {
+        opacity: 1;
+        transform: none;
+      }
+
+
+      /* ---------- Hero stage: cutout photo in front of giant text ---------- */
+      .stage {
+        --mx: 0; --my: 0;
+        position: relative;
+        width: min(100%, 560px);
+        height: clamp(360px, 52vw, 470px);
+        margin: 0 auto;
+      }
+      .stage-glow {
+        position: absolute; left: 50%; top: 52%;
+        width: 78%; aspect-ratio: 1; translate: -50% -50%;
+        background: radial-gradient(circle, rgba(96,165,250,.35), rgba(245,184,46,.18) 55%, transparent 70%);
+        filter: blur(30px); z-index: 0; border-radius: 9999px;
+        animation: glowPulse 6s ease-in-out infinite;
+      }
+      @keyframes glowPulse { 50% { opacity: .65; scale: 1.08; } }
+      .dash-wrap {
+        position: absolute; left: 50%; top: 50%; z-index: 2; width: 88%;
+        translate: -50% -50%;
+        transform: translate(calc(var(--mx) * 10px), calc(var(--my) * 6px));
+        transition: transform .25s ease-out;
+      }
+      .dash {
+        padding: 14px 16px 16px; border-radius: 22px;
+        background: rgba(255,255,255,.82);
+        backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
+        border: 1px solid rgba(255,255,255,.9);
+        box-shadow: 0 30px 60px -22px rgba(23,37,84,.5), 0 0 0 1px rgba(148,163,184,.18);
+        animation: dashIn .9s cubic-bezier(.2,.7,.2,1) .35s backwards, floatY 7s ease-in-out 1.3s infinite;
+      }
+      @keyframes dashIn { from { opacity: 0; transform: translateY(48px) scale(.95); } }
+      .dash-head { display: flex; align-items: center; gap: 6px; margin-bottom: 12px; }
+      .dash-head i { width: 9px; height: 9px; border-radius: 9999px; background: #cbd5e1; }
+      .dash-head i:nth-child(1) { background: #f87171; }
+      .dash-head i:nth-child(2) { background: #fbbf24; }
+      .dash-head i:nth-child(3) { background: #4ade80; }
+      .dash-head em { margin-left: 8px; font: 600 .7rem/1 ui-monospace, SFMono-Regular, Menlo, monospace; color: #64748b; font-style: normal; }
+      .dash-kpis { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+      .dash-tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 12px; }
+      .dash-tags span { font: 600 .68rem/1 ui-monospace, SFMono-Regular, Menlo, monospace; padding: 5px 9px; border-radius: 8px; background: #eff6ff; color: #1d4ed8; }
+      .kpi { padding: 10px 12px; border-radius: 14px; background: #f1f5f9; }
+      .kpi b { display: block; font-size: 1.4rem; line-height: 1.1; font-weight: 800; color: #172554; }
+      .kpi span { font-size: .68rem; font-weight: 600; color: #64748b; }
+      .dash-chart { position: relative; margin-top: 14px; height: 130px; }
+      .dash-line { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+      .dash-line .ln {
+        stroke-dasharray: 800; stroke-dashoffset: 0;
+        animation: drawLine 1.8s cubic-bezier(.4,0,.2,1) 1s backwards;
+      }
+      .dash-line .fill { animation: fadeIn 1s ease 2s backwards; }
+      @keyframes drawLine { from { stroke-dashoffset: 800; } }
+      @keyframes fadeIn { from { opacity: 0; } }
+      .dash-bars { position: absolute; inset: 0; display: flex; align-items: flex-end; gap: 6%; padding: 0 2%; }
+      .dash-bars span {
+        flex: 1; border-radius: 6px 6px 2px 2px;
+        background: linear-gradient(180deg, #93c5fd, #bfdbfe);
+        transform-origin: bottom;
+        animation: barGrow .9s cubic-bezier(.2,.7,.2,1) backwards;
+        animation-delay: calc(.6s + var(--i) * .08s);
+      }
+      .dash-bars span:nth-child(even) { background: linear-gradient(180deg, #60a5fa, #93c5fd); }
+      @keyframes barGrow { from { transform: scaleY(0); } }
+
+      /* ---------- Hero ---------- */
+      .hero-bg {
+        background:
+          radial-gradient(60rem 30rem at 85% 10%, rgba(37, 99, 235, 0.12), transparent 60%),
+          radial-gradient(40rem 24rem at 0% 100%, rgba(245, 184, 46, 0.14), transparent 60%),
+          #f8fafc;
+      }
+      .blob {
+        position: absolute;
+        border-radius: 9999px;
+        filter: blur(70px);
+        opacity: 0.55;
+        animation: blobMove 14s ease-in-out infinite alternate;
+        pointer-events: none;
+      }
+      .blob.b1 { width: 22rem; height: 22rem; background: #bfdbfe; top: 4rem; right: 8%; }
+      .blob.b2 { width: 18rem; height: 18rem; background: #fde68a; bottom: -4rem; left: 6%; animation-delay: -6s; }
+      @keyframes blobMove {
+        0%   { transform: translate(0, 0) scale(1); }
+        100% { transform: translate(40px, -30px) scale(1.15); }
+      }
+
+      .typed-caret {
+        display: inline-block;
+        width: 2px;
+        height: 1.1em;
+        margin-left: 3px;
+        vertical-align: -0.15em;
+        background: #2563eb;
+        animation: blink 0.9s steps(1) infinite;
+      }
+      @keyframes blink { 50% { opacity: 0; } }
+
+      @keyframes floatY {
+        0%, 100% { translate: 0 0; }
+        50% { translate: 0 -10px; }
+      }
+
+      .chip {
+        position: absolute;
+        z-index: 3;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        padding: 10px 14px;
+        border-radius: 16px;
+        background: rgba(255, 255, 255, 0.95);
+        box-shadow: 0 12px 30px rgba(15, 23, 42, 0.18);
+        font-size: 0.78rem;
+        color: #475569;
+        animation: floatY 5s ease-in-out infinite;
+      }
+      .chip strong {
+        display: block;
+        color: #172554;
+        font-size: 1rem;
+        line-height: 1.1;
+      }
+      .chip .dot {
+        width: 36px;
+        height: 36px;
+        border-radius: 12px;
+        display: grid;
+        place-items: center;
+        font-size: 1.1rem;
+      }
+      .chip.c1 { top: -2%; left: -6%; animation-delay: -1s; }
+      .chip.c1 .dot { background: #fef3c7; }
+      .chip.c2 { bottom: -3%; right: -6%; animation-delay: -2.5s; }
+      .chip.c2 .dot { background: #dbeafe; }
+      .chip.c3 { top: 2%; right: -6%; animation-delay: -4s; }
+      .chip.c3 .dot { background: #dcfce7; }
+      @media (max-width: 640px) {
+        .chip.c1, .chip.c3 { display: none; }
+        .chip.c2 { bottom: -5%; right: 0; }
+        .chip.c1 { left: 0; }
+        .chip.c2 { right: 0; }
+        .chip.c3 { left: 2%; }
+      }
+
+      .btn-glow {
+        position: relative;
+        overflow: hidden;
+      }
+      .btn-glow::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(120deg, transparent 30%, rgba(255, 255, 255, 0.35), transparent 70%);
+        transform: translateX(-120%);
+        transition: transform 0.7s;
+      }
+      .btn-glow:hover::before { transform: translateX(120%); }
+
+      /* ---------- Stat cards ---------- */
+      .stat {
+        background: #fff;
+        border: 1px solid #e2e8f0;
+        border-radius: 1.25rem;
+        padding: 1.25rem 1.5rem;
+        text-align: center;
+        box-shadow: 0 1px 2px rgba(0, 0, 0, 0.04);
+        transition: transform 0.3s, box-shadow 0.3s;
+      }
+      .stat:hover { transform: translateY(-6px); box-shadow: 0 18px 36px rgba(37, 99, 235, 0.14); }
+      .stat .num { font-size: 2.2rem; font-weight: 800; color: #172554; line-height: 1; }
+      .stat .lbl { margin-top: 6px; font-size: 0.8rem; color: #64748b; font-weight: 500; }
+
+      /* ---------- Logos ---------- */
+      .logo-box {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background: #fff;
+        border: 1px solid #e2e8f0;
+        border-radius: 14px;
+        width: 64px;
+        height: 64px;
+        padding: 8px;
+        flex-shrink: 0;
+      }
+      .logo-box img { max-width: 100%; max-height: 100%; object-fit: contain; }
+      .logo-fallback {
+        font-weight: 800;
+        font-size: 0.7rem;
+        color: #172554;
+        text-align: center;
+        line-height: 1.1;
+      }
+
+      .marquee {
+        overflow: hidden;
+        -webkit-mask-image: linear-gradient(90deg, transparent, #000 10%, #000 90%, transparent);
+        mask-image: linear-gradient(90deg, transparent, #000 10%, #000 90%, transparent);
+      }
+      .marquee-track {
+        display: flex;
+        gap: 24px;
+        width: max-content;
+        animation: scrollX 28s linear infinite;
+      }
+      .marquee:hover .marquee-track { animation-play-state: paused; }
+      @keyframes scrollX { to { transform: translateX(calc(-50% - 12px)); } }
+      .logo-pill {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        height: 88px;
+        min-width: 190px;
+        padding: 14px 26px;
+        background: #fff;
+        border: 1px solid #e2e8f0;
+        border-radius: 18px;
+        filter: grayscale(1);
+        opacity: 0.75;
+        transition: filter 0.3s, opacity 0.3s, transform 0.3s, box-shadow 0.3s;
+      }
+      .logo-pill:hover {
+        filter: none;
+        opacity: 1;
+        transform: translateY(-4px);
+        box-shadow: 0 14px 30px rgba(15, 23, 42, 0.1);
+      }
+      .logo-pill img { max-height: 56px; max-width: 150px; object-fit: contain; }
+
+      /* ---------- Experience timeline ---------- */
+      .exp-card {
+        background: #fff;
+        border: 1px solid #e2e8f0;
+        border-radius: 1.5rem;
+        padding: 2rem;
+        box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+        position: relative;
+        overflow: hidden;
+      }
+      .exp-card::before {
+        content: "";
+        position: absolute;
+        left: 0;
+        top: 0;
+        bottom: 0;
+        width: 5px;
+        background: linear-gradient(#2563eb, #7c3aed);
+      }
+      .live-dot {
+        display: inline-block;
+        width: 9px;
+        height: 9px;
+        border-radius: 9999px;
+        background: #22c55e;
+        margin-right: 6px;
+        box-shadow: 0 0 0 0 rgba(34, 197, 94, 0.6);
+        animation: pulse 1.8s infinite;
+      }
+      @keyframes pulse {
+        70% { box-shadow: 0 0 0 10px rgba(34, 197, 94, 0); }
+        100% { box-shadow: 0 0 0 0 rgba(34, 197, 94, 0); }
+      }
+      .check-list { list-style: none; padding: 0; margin: 0; display: grid; gap: 12px; }
+      .check-list li {
+        position: relative;
+        padding-left: 30px;
+        color: #475569;
+        line-height: 1.55;
+        font-size: 0.95rem;
+      }
+      .check-list li::before {
+        content: "✓";
+        position: absolute;
+        left: 0;
+        top: 1px;
+        width: 20px;
+        height: 20px;
+        border-radius: 9999px;
+        background: #dbeafe;
+        color: #1d4ed8;
+        font-size: 0.7rem;
+        font-weight: 800;
+        display: grid;
+        place-items: center;
+      }
+
+      .gpa-badge {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        padding: 6px 14px;
+        border-radius: 9999px;
+        background: linear-gradient(90deg, #fef3c7, #fde68a);
+        color: #92400e;
+        font-weight: 700;
+        font-size: 0.8rem;
+      }
+
+      /* ---------- Cards that tilt ---------- */
+      .tilt { transition: transform 0.25s ease-out, box-shadow 0.3s; will-change: transform; }
+
+      @media (prefers-reduced-motion: reduce) {
+        *, *::before, *::after {
+          animation: none !important;
+          transition: none !important;
+        }
+        .reveal { opacity: 1; transform: none; }
+        .dash-line .ln { stroke-dashoffset: 0; }
+      }
+    </style>
+  </head>
+  <body class="bg-white text-slate-800">
+    <div id="progress"></div>
+
+    <!-- ========== NAVBAR ========== -->
+    <header
+      id="navbar"
+      class="fixed top-0 left-0 w-full z-50 transition-all duration-300"
+    >
+      <div class="max-w-7xl mx-auto px-6">
+        <div class="flex items-center justify-between h-20">
+          <a href="#home" class="font-bold text-xl text-slate-900">Aldi Daim</a>
+
+          <nav class="hidden md:flex gap-8">
+            <a href="#home" class="nav-link">Home</a>
+            <a href="#about" class="nav-link">About</a>
+            <a href="#experience" class="nav-link">Experience</a>
+            <a href="#tech-stack" class="nav-link">Skills</a>
+            <a href="#projects" class="nav-link">Projects</a>
+            <a href="#publications" class="nav-link">Publications</a>
+            <a href="#writing" class="nav-link">Writing</a>
+            <a href="#contact" class="nav-link">Contact</a>
+          </nav>
+
+          <button
+            id="hamburger"
+            type="button"
+            aria-label="Open menu"
+            class="md:hidden flex flex-col justify-center gap-1.5"
+          >
+            <span class="w-6 h-0.5 bg-slate-800 transition block"></span>
+            <span class="w-6 h-0.5 bg-slate-800 transition block"></span>
+            <span class="w-6 h-0.5 bg-slate-800 transition block"></span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- ========== HERO ========== -->
+    <section id="home" class="hero-bg relative pt-32 pb-24 overflow-hidden">
+      <div class="blob b1"></div>
+      <div class="blob b2"></div>
+
+      <div class="max-w-7xl mx-auto px-6 relative">
+        <div class="flex flex-wrap items-center">
+          <div class="w-full self-center px-4 lg:w-1/2">
+            <span
+              class="reveal inline-block py-1 px-4 rounded-full bg-blue-100 text-blue-700 text-sm font-semibold mb-4"
+            >
+              <span class="live-dot"></span>Open to opportunities · Data Science Graduate
+            </span>
+            <h1
+              class="reveal font-bold text-blue-950 text-5xl lg:text-6xl block leading-tight"
+              style="--d: 0.1s"
+            >
+              Aldi Daim <span class="text-blue-600">Fauzan</span>
+            </h1>
+            <h2
+              class="reveal text-slate-600 font-medium text-xl mt-3 mb-6"
+              style="--d: 0.2s"
+            >
+              <span id="typed">Data Scientist</span><span class="typed-caret"></span>
+            </h2>
+            <p
+              class="reveal font-normal text-slate-500 mb-10 leading-relaxed max-w-xl text-lg"
+              style="--d: 0.3s"
+            >
+              Graduate of <span class="text-blue-900 font-semibold">ULBI</span>
+              with a <span class="text-blue-900 font-semibold">3.92 GPA</span>,
+              now a Business Data Analyst at
+              <span class="text-blue-900 font-semibold">Vicaris</span>.
+              Transforming complex data into strategic insights and actionable
+              solutions.
+            </p>
+            <div class="reveal flex flex-wrap gap-4" style="--d: 0.4s">
+              <a
+                href="https://www.linkedin.com/in/aldidaim"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="btn-glow inline-flex items-center gap-2 px-8 py-4 rounded-xl bg-blue-950 text-white font-bold hover:bg-blue-800 hover:shadow-lg transition duration-300"
+              >
+                <svg
+                  xmlns="http://www.w3.org/2000/svg"
+                  class="h-5 w-5"
+                  fill="currentColor"
+                  viewBox="0 0 24 24"
+                >
+                  <path
+                    d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.761 0 5-2.239 5-5v-14c0-2.761-2.239-5-5-5zm-11 19h-3v-10h3v10zm-1.5-11.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.784 1.764-1.75 1.764zm13.5 11.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-10h3v1.528c1.396-2.586 7-2.777 7 2.476v5.996z"
+                  />
+                </svg>
+                LinkedIn
+              </a>
+              <a
+                href="https://github.com/aldidaim21"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="inline-flex items-center gap-2 px-8 py-4 rounded-xl border border-slate-300 text-slate-700 font-bold hover:bg-white hover:shadow-md transition duration-300"
+              >
+                GitHub Profile
+              </a>
+            </div>
+          </div>
+
+          <div class="w-full self-center px-4 lg:w-1/2 mt-16 lg:mt-0">
+            <div class="stage" id="stage">
+              <div class="stage-glow"></div>
+              <div class="dash-wrap">
+                <div class="dash" aria-hidden="true">
+                  <div class="dash-head"><i></i><i></i><i></i><em>analysis.ipynb</em></div>
+                  <div class="dash-kpis">
+                    <div class="kpi"><b><span data-count="91" style="font-size:inherit;color:inherit;font-weight:inherit">0</span>%</b><span>Model accuracy</span></div>
+                    <div class="kpi"><b><span data-count="34" style="font-size:inherit;color:inherit;font-weight:inherit">0</span></b><span>GitHub repos</span></div>
+                    <div class="kpi"><b><span data-count="3" style="font-size:inherit;color:inherit;font-weight:inherit">0</span></b><span>Papers published</span></div>
+                  </div>
+                  <div class="dash-chart">
+                    <div class="dash-bars">
+                      <span style="--i:0;height:38%"></span><span style="--i:1;height:55%"></span><span style="--i:2;height:44%"></span><span style="--i:3;height:68%"></span><span style="--i:4;height:58%"></span><span style="--i:5;height:82%"></span><span style="--i:6;height:94%"></span>
+                    </div>
+                    <svg class="dash-line" viewBox="0 0 100 40" preserveAspectRatio="none">
+                      <defs>
+                        <linearGradient id="dl" x1="0" x2="1"><stop offset="0" stop-color="#2563eb" /><stop offset="1" stop-color="#7c3aed" /></linearGradient>
+                      </defs>
+                      <path class="ln" d="M2 32 C 16 30, 20 20, 32 22 S 52 28, 62 16 S 84 10, 98 4" fill="none" stroke="url(#dl)" stroke-width="2.2" stroke-linecap="round" vector-effect="non-scaling-stroke" />
+                    </svg>
+                  </div>
+                  <div class="dash-tags"><span>Python</span><span>SQL</span><span>TensorFlow</span><span>YOLOv8</span><span>Gemini API</span></div>
+                </div>
+              </div>
+
+              <div class="chip c1">
+                <span class="dot">🎓</span>
+                <span>ULBI Graduate<strong>GPA 3.92</strong></span>
+              </div>
+              <div class="chip c2">
+                <span class="dot">📊</span>
+                <span>Now at Vicaris<strong>Business Data Analyst</strong></span>
+              </div>
+              <div class="chip c3">
+                <span class="dot">🤖</span>
+                <span>Specialty<strong>ML &amp; Computer Vision</strong></span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Stats -->
+        <div class="grid grid-cols-2 lg:grid-cols-4 gap-5 mt-20">
+          <div class="reveal stat">
+            <div class="num"><span data-count="3.92" data-dec="2">0</span></div>
+            <div class="lbl">Final GPA (of 4.00)</div>
+          </div>
+          <div class="reveal stat" style="--d: 0.1s">
+            <div class="num"><span data-count="3">0</span></div>
+            <div class="lbl">Published Papers</div>
+          </div>
+          <div class="reveal stat" style="--d: 0.2s">
+            <div class="num"><span data-count="5">0</span>+</div>
+            <div class="lbl">Projects Built</div>
+          </div>
+          <div class="reveal stat" style="--d: 0.3s">
+            <div class="num"><span data-count="5">0</span></div>
+            <div class="lbl">Companies &amp; Institutions</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== TRUSTED BY / LOGOS ========== -->
+    <section class="py-14 bg-white border-y border-slate-100">
+      <div class="max-w-7xl mx-auto px-6">
+        <p
+          class="reveal text-center text-slate-400 font-semibold uppercase tracking-widest text-xs mb-8"
+        >
+          Universities &amp; companies I've studied and worked with
+        </p>
+        <div class="marquee reveal" style="--d: 0.1s">
+          <div class="marquee-track" id="logoTrack">
+            <div class="logo-pill">
+              <img src="./src/img/ulbi.png" alt="ULBI" onerror="logoFallback(this)" />
+            </div>
+            <div class="logo-pill">
+              <img src="./src/img/vicaris.png" alt="Vicaris" onerror="logoFallback(this)" />
+            </div>
+            <div class="logo-pill">
+              <img src="./src/img/ateja.png" alt="Ateja" onerror="logoFallback(this)" />
+            </div>
+            <div class="logo-pill">
+              <img src="./src/img/balmon-bandung.png" alt="Balmon Bandung" onerror="logoFallback(this)" />
+            </div>
+            <div class="logo-pill">
+              <img src="./src/img/medika-antapani.png" alt="Medika Antapani" onerror="logoFallback(this)" />
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== ABOUT ========== -->
+    <section id="about" class="py-20 bg-white">
+      <div class="max-w-7xl mx-auto px-6">
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-16">
+          <div class="reveal left">
+            <h2
+              class="text-blue-600 font-bold uppercase tracking-widest text-sm lg:text-xl mb-4"
+            >
+              About Me
+            </h2>
+            <h3
+              class="text-3xl lg:text-5xl font-bold text-blue-950 mb-6 leading-tight"
+            >
+              Data Science and Analytics for Clearer Decisions
+            </h3>
+            <p class="text-slate-600 leading-relaxed text-xl mb-6">
+              I am a Data Science graduate and Business Data Analyst focused on
+              turning complex data into clear, strategic, and actionable
+              insights through data analytics and machine learning.
+            </p>
+            <p class="text-slate-600 leading-relaxed text-lg mb-6">
+              My work combines Python, SQL, computer vision, and artificial
+              intelligence with business analytics, from menu engineering and
+              margin tracking to deep learning models, to support data-driven
+              decisions and practical solutions.
+            </p>
+            <span class="gpa-badge">🎓 Graduated with GPA 3.92 / 4.00</span>
+          </div>
+
+          <div
+            class="reveal right bg-slate-50 p-8 rounded-3xl border border-slate-200 shadow-sm"
+          >
+            <h3
+              class="text-blue-950 font-bold text-xl mb-10 flex items-center gap-2"
+            >
+              <span class="w-8 h-0.5 bg-blue-600"></span>
+              Education
+            </h3>
+
+            <!-- Timeline 1 -->
+            <div class="relative pl-8 pb-10 border-l-2 border-blue-100">
+              <div
+                class="absolute -left-2 top-1 w-4 h-4 rounded-full bg-blue-600 border-4 border-slate-50"
+              ></div>
+              <div style="display: flex; gap: 14px; align-items: flex-start">
+                <div class="logo-box">
+                  <img src="./src/img/ulbi.png" alt="ULBI" onerror="logoFallback(this)" />
+                </div>
+                <div>
+                  <h4 class="font-bold text-blue-950 text-lg leading-tight">
+                    Bachelor's Degree in Data Science
+                  </h4>
+                  <div class="text-sm mt-1 mb-3 text-slate-500">
+                    <span class="font-semibold text-blue-700 block md:inline"
+                      >Universitas Logistik dan Bisnis Internasional (ULBI)</span
+                    >
+                    <span class="hidden md:inline mx-1">•</span>
+                    Sep 2022 – Sep 2026 · Graduated
+                  </div>
+                  <span class="gpa-badge">GPA 3.92 / 4.00</span>
+                </div>
+              </div>
+              <ul
+                class="mt-4 list-disc list-outside ml-4 text-slate-600 text-sm space-y-2 leading-relaxed"
+              >
+                <li>
+                  Head of
+                  <strong>Communication and Information Division</strong> in the
+                  Student Association.
+                </li>
+                <li>
+                  Served as
+                  <strong>Co-Head of Laboratory Assistants</strong>, mentoring
+                  junior students.
+                </li>
+                <li>
+                  Contributed to a lecturer's research project focused on
+                  <strong>data analysis and reporting</strong>.
+                </li>
+              </ul>
+            </div>
+
+            <!-- Timeline 2 -->
+            <div class="relative pl-8 border-l-2 border-slate-200">
+              <div
+                class="absolute -left-2 top-1 w-4 h-4 rounded-full bg-slate-300 border-4 border-slate-50"
+              ></div>
+              <h4 class="font-bold text-blue-950 text-lg leading-tight">
+                Vocational High School
+              </h4>
+              <div class="text-sm mt-1 mb-3 text-slate-500">
+                <span class="font-semibold text-blue-700 block md:inline"
+                  >SMK Pusdikhubad Cimahi</span
+                >
+                <span class="hidden md:inline mx-1">•</span>
+                2018 – 2021
+              </div>
+              <p class="text-slate-600 text-sm leading-relaxed">
+                Specialized in Computer Network Engineering and basic Software
+                Development, building a strong foundation in IT systems, logic,
+                and problem-solving.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== EXPERIENCE ========== -->
+    <section id="experience" class="py-24 bg-slate-50">
+      <div class="max-w-7xl mx-auto px-6">
+        <div class="text-center mb-14 reveal">
+          <h2 class="text-blue-600 font-bold uppercase tracking-widest text-sm">
+            Career
+          </h2>
+          <h3 class="text-3xl font-bold text-blue-950 mt-2">Work &amp; Internship Experience</h3>
+        </div>
+
+        <div class="max-w-4xl mx-auto space-y-6">
+          <div class="exp-card tilt reveal">
+            <div style="display: flex; gap: 18px; flex-wrap: wrap; align-items: center; margin-bottom: 22px">
+              <div class="logo-box" style="width: 88px; height: 72px">
+                <img src="./src/img/vicaris.png" alt="Vicaris" onerror="logoFallback(this)" />
+              </div>
+              <div style="flex: 1; min-width: 220px">
+                <h4 class="font-bold text-blue-950 text-xl leading-tight">
+                  Business Data Analyst
+                </h4>
+                <div class="text-sm text-slate-500 mt-1">
+                  <span class="font-semibold text-blue-700">Vicaris</span> · Full-time ·
+                  Bandung, West Java, Indonesia · On-site
+                </div>
+              </div>
+              <span class="badge"><span class="live-dot"></span>Jun 2026 – Present</span>
+            </div>
+
+            <ul class="check-list">
+              <li>
+                Analyze sales, cost, and menu performance data to identify
+                high-profit and underperforming items.
+              </li>
+              <li>
+                Conduct menu engineering to guide pricing, promotion, and
+                product strategy.
+              </li>
+              <li>
+                Calculate and monitor COGS, margins, and discount impact,
+                including platform fees.
+              </li>
+              <li>
+                Build weekly, monthly, and yearly performance reports for
+                stakeholders, covering revenue, profit, and operational KPIs.
+              </li>
+              <li>
+                Support F&amp;B clients with data-driven recommendations on
+                pricing, bundling, and promotional strategies.
+              </li>
+              <li>
+                Clean, structure, and integrate raw transactional data into
+                analysis-ready datasets.
+              </li>
+              <li>
+                Provide insights that help management optimize profitability,
+                cost efficiency, and menu portfolio.
+              </li>
+            </ul>
+
+            <div class="flex flex-wrap gap-2 mt-6">
+              <span class="badge">Menu Engineering</span>
+              <span class="badge">COGS &amp; Margin</span>
+              <span class="badge">KPI Reporting</span>
+              <span class="badge">Data Cleaning</span>
+              <span class="badge">F&amp;B Analytics</span>
+            </div>
+          </div>
+
+          <div class="exp-card tilt reveal" style="--d: 0.05s">
+            <div style="display: flex; gap: 18px; flex-wrap: wrap; align-items: center; margin-bottom: 22px">
+              <div class="logo-box" style="width: 88px; height: 72px">
+                <img src="./src/img/ulbi.png" alt="ULBI" onerror="logoFallback(this)" />
+              </div>
+              <div style="flex: 1; min-width: 220px">
+                <h4 class="font-bold text-blue-950 text-xl leading-tight">Teaching Assistant / Lab Assistant</h4>
+                <div class="text-sm text-slate-500 mt-1">
+                  <span class="font-semibold text-blue-700">ULBI</span> · Bandung · Universitas Logistik dan Bisnis Internasional
+                </div>
+              </div>
+              <span class="badge">Oct 2023 – Sep 2026</span>
+            </div>
+            <ul class="check-list">
+              <li>Mentored junior students in web programming and machine learning integration, emphasizing practical implementation and algorithmic thinking.</li>
+              <li>Designed and delivered interactive coding sessions on backend–frontend communication and model deployment.</li>
+              <li>Collaborated with the Head of the Data Science Department to keep the curriculum relevant and learning outcomes effective.</li>
+              <li>Provided one-on-one tutoring for students struggling with web development or machine learning concepts.</li>
+            </ul>
+            <div class="flex flex-wrap gap-2 mt-6">
+              <span class="badge">Teaching</span>
+              <span class="badge">Python</span>
+              <span class="badge">Flask</span>
+              <span class="badge">Machine Learning</span>
+            </div>
+          </div>
+
+          <div class="exp-card tilt reveal" style="--d: 0.10s">
+            <div style="display: flex; gap: 18px; flex-wrap: wrap; align-items: center; margin-bottom: 22px">
+              <div class="logo-box" style="width: 88px; height: 72px">
+                <img src="./src/img/medika-antapani.png" alt="PT Medika Antapani" onerror="logoFallback(this)" />
+              </div>
+              <div style="flex: 1; min-width: 220px">
+                <h4 class="font-bold text-blue-950 text-xl leading-tight">IT Support & Data Analyst Intern</h4>
+                <div class="text-sm text-slate-500 mt-1">
+                  <span class="font-semibold text-blue-700">PT Medika Antapani</span> · Bandung · Internship
+                </div>
+              </div>
+              <span class="badge">Aug 2024 – Oct 2024</span>
+            </div>
+            <ul class="check-list">
+              <li>Processed and cleaned 2023–2024 patient data to keep analysis accurate and consistent.</li>
+              <li>Built an executive dashboard with Laravel, PHP, Bootstrap, and JavaScript showing hardware and maintenance statistics through pie, line, bar, and donut charts.</li>
+              <li>Created CRUD features for hardware and unit management, plus PDF export of charts and reports with DOMPDF.</li>
+              <li>Collected, labeled, and verified IT hardware across clinic units (Head Office, KPMA, KUMA, Pharmacy).</li>
+              <li>Designed dashboard prototypes in Figma with clear layout and consistent color.</li>
+            </ul>
+            <div class="flex flex-wrap gap-2 mt-6">
+              <span class="badge">Laravel</span>
+              <span class="badge">PHP</span>
+              <span class="badge">Dashboard</span>
+              <span class="badge">Figma</span>
+              <span class="badge">Data Cleaning</span>
+            </div>
+          </div>
+
+          <div class="exp-card tilt reveal" style="--d: 0.15s">
+            <div style="display: flex; gap: 18px; flex-wrap: wrap; align-items: center; margin-bottom: 22px">
+              <div class="logo-box" style="width: 88px; height: 72px">
+                <img src="./src/img/balmon-bandung.png" alt="Balmon Bandung" onerror="logoFallback(this)" />
+              </div>
+              <div style="flex: 1; min-width: 220px">
+                <h4 class="font-bold text-blue-950 text-xl leading-tight">Data Analyst Intern</h4>
+                <div class="text-sm text-slate-500 mt-1">
+                  <span class="font-semibold text-blue-700">Balai Monitor Spektrum Frekuensi Radio</span> · Bandung · Internship
+                </div>
+              </div>
+              <span class="badge">Jul 2024 – Aug 2024</span>
+            </div>
+            <ul class="check-list">
+              <li>Filtered and sorted large datasets in Excel to support analysis and reporting.</li>
+              <li>Managed the transfer of complex datasets between multiple Excel workbooks, improving data integration and accessibility.</li>
+              <li>Optimized data management workflows by automating data filtering.</li>
+            </ul>
+            <div class="flex flex-wrap gap-2 mt-6">
+              <span class="badge">Excel</span>
+              <span class="badge">Data Analysis</span>
+              <span class="badge">Automation</span>
+            </div>
+          </div>
+
+          <div class="exp-card tilt reveal" style="--d: 0.20s">
+            <div style="display: flex; gap: 18px; flex-wrap: wrap; align-items: center; margin-bottom: 22px">
+              <div class="logo-box" style="width: 88px; height: 72px">
+                <img src="./src/img/ateja.png" alt="Ateja" onerror="logoFallback(this)" />
+              </div>
+              <div style="flex: 1; min-width: 220px">
+                <h4 class="font-bold text-blue-950 text-xl leading-tight">Production Operator</h4>
+                <div class="text-sm text-slate-500 mt-1">
+                  <span class="font-semibold text-blue-700">PT Ateja Trinunggal</span> · West Bandung Regency
+                </div>
+              </div>
+              <span class="badge">Jun 2021 – Feb 2022</span>
+            </div>
+            <ul class="check-list">
+              <li>Operated yarn winding machines in the Airtex department to support production.</li>
+              <li>Met daily production targets within schedule and quality standards.</li>
+              <li>Monitored machine performance to keep production flow smooth.</li>
+            </ul>
+            <div class="flex flex-wrap gap-2 mt-6">
+              <span class="badge">Manufacturing</span>
+              <span class="badge">Quality</span>
+              <span class="badge">Teamwork</span>
+            </div>
+          </div>
+
+          <div class="reveal rounded-3xl border border-slate-200 bg-white p-8 shadow-sm">
+            <h4 class="font-bold text-blue-950 text-xl mb-5">Organisations &amp; Communities</h4>
+            <div class="grid gap-6 md:grid-cols-3">
+              <div>
+                <div class="text-sm font-semibold text-blue-700">Head of Communication &amp; Information</div>
+                <div class="text-slate-800 font-semibold">Himpunan Mahasiswa Sains Data</div>
+                <div class="text-xs text-slate-400 mb-2">Nov 2022 – Nov 2023</div>
+                <p class="text-sm text-slate-500">Led a team managing internal and external communication, digital content, and publication across social media and campus platforms.</p>
+              </div>
+              <div>
+                <div class="text-sm font-semibold text-blue-700">Member, Communication &amp; Information</div>
+                <div class="text-slate-800 font-semibold">Himpunan Mahasiswa Sains Data</div>
+                <div class="text-xs text-slate-400 mb-2">Feb 2024 – Mar 2025</div>
+                <p class="text-sm text-slate-500">Supported documentation, publication, and digital content design for student events and programs.</p>
+              </div>
+              <div>
+                <div class="text-sm font-semibold text-blue-700">Member</div>
+                <div class="text-slate-800 font-semibold">Google Developer Student Clubs ITB</div>
+                <div class="text-xs text-slate-400 mb-2">Oct 2023 – Mar 2024</div>
+                <p class="text-sm text-slate-500">Joined technical events and activities for networking, problem-solving, and professional development.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== TECH STACK ========== -->
+    <section id="tech-stack" class="py-28 bg-white">
+      <div class="max-w-7xl mx-auto px-6">
+        <div class="text-center max-w-2xl mx-auto mb-16 reveal">
+          <h2
+            class="text-blue-600 font-bold uppercase tracking-widest text-sm mb-3"
+          >
+            My Tech Stack
+          </h2>
+          <h3 class="text-4xl font-bold text-blue-950 mb-5">
+            Technologies I've Been Working With Recently
+          </h3>
+          <p class="text-slate-600 text-lg">
+            A curated set of programming languages, frameworks, and tools I use
+            to build scalable applications and data-driven solutions.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-8" id="techGrid">
+          <div class="reveal bg-white p-6 rounded-3xl border border-slate-200 shadow-sm hover:-translate-y-2 hover:shadow-xl transition duration-300">
+            <span class="inline-block mb-4 text-xs font-semibold text-blue-600 bg-blue-100 px-3 py-1 rounded-full">Language</span>
+            <h4 class="text-lg font-bold text-blue-950 mb-1">Python</h4>
+            <p class="text-sm text-slate-500">Data analysis, machine learning, web development, and web scraping</p>
+          </div>
+          <div class="reveal bg-white p-6 rounded-3xl border border-slate-200 shadow-sm hover:-translate-y-2 hover:shadow-xl transition duration-300">
+            <span class="inline-block mb-4 text-xs font-semibold text-orange-600 bg-orange-100 px-3 py-1 rounded-full">Data</span>
+            <h4 class="text-lg font-bold text-blue-950 mb-1">SQL</h4>
+            <p class="text-sm text-slate-500">MySQL and NoSQL Database</p>
+          </div>
+          <div class="reveal bg-white p-6 rounded-3xl border border-slate-200 shadow-sm hover:-translate-y-2 hover:shadow-xl transition duration-300">
+            <span class="inline-block mb-4 text-xs font-semibold text-pink-600 bg-pink-100 px-3 py-1 rounded-full">Visualization</span>
+            <h4 class="text-lg font-bold text-blue-950 mb-1">Power BI &amp; Tableau</h4>
+            <p class="text-sm text-slate-500">Interactive dashboards &amp; data visualization</p>
+          </div>
+          <div class="reveal bg-white p-6 rounded-3xl border border-slate-200 shadow-sm hover:-translate-y-2 hover:shadow-xl transition duration-300">
+            <span class="inline-block mb-4 text-xs font-semibold text-pink-600 bg-pink-100 px-3 py-1 rounded-full">Visualization</span>
+            <h4 class="text-lg font-bold text-blue-950 mb-1">Streamlit</h4>
+            <p class="text-sm text-slate-500">Interactive dashboards &amp; ML apps</p>
+          </div>
+          <div class="reveal bg-white p-6 rounded-3xl border border-slate-200 shadow-sm hover:-translate-y-2 hover:shadow-xl transition duration-300">
+            <span class="inline-block mb-4 text-xs font-semibold text-purple-600 bg-purple-100 px-3 py-1 rounded-full">ML / AI</span>
+            <h4 class="text-lg font-bold text-blue-950 mb-1">TensorFlow</h4>
+            <p class="text-sm text-slate-500">Model training, deployment on web server using Flask or Streamlit</p>
+          </div>
+          <div class="reveal bg-white p-6 rounded-3xl border border-slate-200 shadow-sm hover:-translate-y-2 hover:shadow-xl transition duration-300">
+            <span class="inline-block mb-4 text-xs font-semibold text-teal-600 bg-teal-100 px-3 py-1 rounded-full">ML / AI</span>
+            <h4 class="text-lg font-bold text-blue-950 mb-1">YOLOv8</h4>
+            <p class="text-sm text-slate-500">Object detection &amp; real-time computer vision</p>
+          </div>
+          <div class="reveal bg-white p-6 rounded-3xl border border-slate-200 shadow-sm hover:-translate-y-2 hover:shadow-xl transition duration-300">
+            <span class="inline-block mb-4 text-xs font-semibold text-violet-600 bg-violet-100 px-3 py-1 rounded-full">ML / AI</span>
+            <h4 class="text-lg font-bold text-blue-950 mb-1">Gemini Vision API</h4>
+            <p class="text-sm text-slate-500">Multimodal AI for image understanding &amp; product identification</p>
+          </div>
+          <div class="reveal bg-white p-6 rounded-3xl border border-slate-200 shadow-sm hover:-translate-y-2 hover:shadow-xl transition duration-300">
+            <span class="inline-block mb-4 text-xs font-semibold text-purple-600 bg-purple-100 px-3 py-1 rounded-full">ML / AI</span>
+            <h4 class="text-lg font-bold text-blue-950 mb-1">LLM</h4>
+            <p class="text-sm text-slate-500">Build Chatbot use database and Langchain</p>
+          </div>
+          <div class="reveal bg-white p-6 rounded-3xl border border-slate-200 shadow-sm hover:-translate-y-2 hover:shadow-xl transition duration-300">
+            <span class="inline-block mb-4 text-xs font-semibold text-indigo-600 bg-indigo-100 px-3 py-1 rounded-full">Framework</span>
+            <h4 class="text-lg font-bold text-blue-950 mb-1">Python Flask</h4>
+            <p class="text-sm text-slate-500">CRUD operations, Machine learning APIs &amp; web development</p>
+          </div>
+          <div class="reveal bg-white p-6 rounded-3xl border border-slate-200 shadow-sm hover:-translate-y-2 hover:shadow-xl transition duration-300">
+            <span class="inline-block mb-4 text-xs font-semibold text-sky-600 bg-sky-100 px-3 py-1 rounded-full">Framework</span>
+            <h4 class="text-lg font-bold text-blue-950 mb-1">Laravel</h4>
+            <p class="text-sm text-slate-500">Backend development &amp; REST APIs</p>
+          </div>
+          <div class="reveal bg-white p-6 rounded-3xl border border-slate-200 shadow-sm hover:-translate-y-2 hover:shadow-xl transition duration-300">
+            <span class="inline-block mb-4 text-xs font-semibold text-emerald-600 bg-emerald-100 px-3 py-1 rounded-full">Language</span>
+            <h4 class="text-lg font-bold text-blue-950 mb-1">PHP</h4>
+            <p class="text-sm text-slate-500">CRUD operations &amp; server-side scripting</p>
+          </div>
+          <div class="reveal bg-white p-6 rounded-3xl border border-slate-200 shadow-sm hover:-translate-y-2 hover:shadow-xl transition duration-300">
+            <span class="inline-block mb-4 text-xs font-semibold text-slate-600 bg-slate-200 px-3 py-1 rounded-full">Tools</span>
+            <h4 class="text-lg font-bold text-blue-950 mb-1">Git &amp; GitHub</h4>
+            <p class="text-sm text-slate-500">Version control &amp; collaboration</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== PROJECTS ========== -->
+    <section id="projects" class="py-24 bg-slate-50">
+      <div class="max-w-7xl mx-auto px-6">
+        <div class="text-center mb-14 reveal">
+          <h2 class="text-blue-600 font-bold uppercase tracking-widest text-sm">
+            Portfolio
+          </h2>
+          <h3 class="text-3xl font-bold text-blue-950 mt-2">Projects</h3>
+          <p class="text-slate-500 mt-4 max-w-xl mx-auto">
+            A collection of applications and systems I've built using data, web,
+            and machine learning technologies.
+          </p>
+        </div>
+
+        <h4 class="text-xl font-bold text-blue-950 mb-6 reveal">Websites</h4>
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8 mb-16">
+          <a
+            href="https://alvaconsulting.vercel.app"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="reveal project-card block bg-white rounded-3xl shadow-sm border border-slate-200 overflow-hidden hover:-translate-y-3 hover:shadow-xl transition duration-300"
+          >
+            <div class="h-48 bg-gradient-to-br from-blue-950 to-blue-700 flex items-center justify-center">
+              <svg xmlns="http://www.w3.org/2000/svg" class="w-16 h-16 text-blue-200 opacity-60" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M3.055 11H5a2 2 0 012 2v1a2 2 0 002 2 2 2 0 012 2v2.945M8 3.935V5.5A2.5 2.5 0 0010.5 8h.5a2 2 0 012 2 2 2 0 104 0 2 2 0 012-2h1.064M15 20.488V18a2 2 0 012-2h3.064M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+              </svg>
+            </div>
+            <div class="p-6">
+              <h3 class="font-bold text-lg text-blue-950">Alfa Consulting</h3>
+              <p class="text-sm text-slate-500 mt-2">Company profile website for a consulting firm, built and deployed live.</p>
+              <div class="flex flex-wrap gap-2 mt-4">
+                <span class="badge">Company Profile</span>
+                <span class="badge">Web Design</span>
+                <span class="badge">Vercel</span>
+              </div>
+              <span class="inline-block mt-4 text-sm font-semibold text-blue-600">Visit website ↗ <span class="text-slate-400 font-normal">alvaconsulting.vercel.app</span></span>
+            </div>
+          </a>
+
+          <a
+            href="https://vicarisadvisory.vercel.app"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="reveal project-card block bg-white rounded-3xl shadow-sm border border-slate-200 overflow-hidden hover:-translate-y-3 hover:shadow-xl transition duration-300" style="--d: 0.1s"
+          >
+            <div class="h-48 bg-gradient-to-br from-emerald-800 to-teal-600 flex items-center justify-center">
+              <svg xmlns="http://www.w3.org/2000/svg" class="w-16 h-16 text-emerald-200 opacity-60" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M3.055 11H5a2 2 0 012 2v1a2 2 0 002 2 2 2 0 012 2v2.945M8 3.935V5.5A2.5 2.5 0 0010.5 8h.5a2 2 0 012 2 2 2 0 104 0 2 2 0 012-2h1.064M15 20.488V18a2 2 0 012-2h3.064M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+              </svg>
+            </div>
+            <div class="p-6">
+              <h3 class="font-bold text-lg text-blue-950">Vicaris Advisory</h3>
+              <p class="text-sm text-slate-500 mt-2">Company profile website for Vicaris Advisory, built and deployed live.</p>
+              <div class="flex flex-wrap gap-2 mt-4">
+                <span class="badge">Company Profile</span>
+                <span class="badge">Web Design</span>
+                <span class="badge">Vercel</span>
+              </div>
+              <span class="inline-block mt-4 text-sm font-semibold text-blue-600">Visit website ↗ <span class="text-slate-400 font-normal">vicarisadvisory.vercel.app</span></span>
+            </div>
+          </a>
+
+          <a
+            href="https://portofoliomochamadadi.vercel.app"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="reveal project-card block bg-white rounded-3xl shadow-sm border border-slate-200 overflow-hidden hover:-translate-y-3 hover:shadow-xl transition duration-300" style="--d: 0.2s"
+          >
+            <div class="h-48 bg-gradient-to-br from-orange-700 to-amber-500 flex items-center justify-center">
+              <svg xmlns="http://www.w3.org/2000/svg" class="w-16 h-16 text-orange-200 opacity-60" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M3.055 11H5a2 2 0 012 2v1a2 2 0 002 2 2 2 0 012 2v2.945M8 3.935V5.5A2.5 2.5 0 0010.5 8h.5a2 2 0 012 2 2 2 0 104 0 2 2 0 012-2h1.064M15 20.488V18a2 2 0 012-2h3.064M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+              </svg>
+            </div>
+            <div class="p-6">
+              <h3 class="font-bold text-lg text-blue-950">Portfolio — Mochamad Adi</h3>
+              <p class="text-sm text-slate-500 mt-2">Personal portfolio website for an F&amp;B operational system builder.</p>
+              <div class="flex flex-wrap gap-2 mt-4">
+                <span class="badge">Portfolio</span>
+                <span class="badge">Web Design</span>
+                <span class="badge">Vercel</span>
+              </div>
+              <span class="inline-block mt-4 text-sm font-semibold text-blue-600">Visit website ↗ <span class="text-slate-400 font-normal">portofoliomochamadadi.vercel.app</span></span>
+            </div>
+          </a>
+        </div>
+
+        <h4 class="text-xl font-bold text-blue-950 mb-6 reveal">Data &amp; AI Projects</h4>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
+          <!-- Project 1: NUTRILEVEL-INDONESIA-YOLO-GEMINI -->
+          <a
+            href="https://github.com/aldidaim21/NUTRILEVEL-INDONESIA-YOLO-GEMINI"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="reveal project-card block bg-white rounded-3xl shadow-sm border border-slate-200 overflow-hidden hover:-translate-y-3 hover:shadow-xl transition duration-300"
+          >
+            <div class="h-48 bg-gradient-to-br from-orange-700 to-amber-500 flex items-center justify-center">
+              <svg xmlns="http://www.w3.org/2000/svg" class="w-16 h-16 text-orange-200 opacity-60" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z" />
+              </svg>
+            </div>
+            <div class="p-6">
+              <div class="flex items-center gap-2">
+                <h3 class="font-bold text-lg text-blue-950">Beverage Object Detection</h3>
+                <span class="inline-block px-2 py-0.5 rounded-full text-xs font-semibold bg-orange-100 text-orange-700">Thesis</span>
+              </div>
+              <p class="text-sm text-slate-500 mt-2">YOLOv8 + Gemini Vision API for detecting packaged beverages and retrieving sugar/calorie content.</p>
+              <div class="flex flex-wrap gap-2 mt-4">
+                <span class="badge">YOLOv8</span>
+                <span class="badge">Gemini API</span>
+                <span class="badge">Python</span>
+              </div>
+              <span class="inline-block mt-4 text-sm font-semibold text-blue-600">View repository →</span>
+            </div>
+          </a>
+
+          <!-- Project 2: Chatbot-Parisiwisata-LLM-GeminiAi -->
+          <a
+            href="https://github.com/aldidaim21/Chatbot-Parisiwisata-LLM-GeminiAi"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="reveal project-card block bg-white rounded-3xl shadow-sm border border-slate-200 overflow-hidden hover:-translate-y-3 hover:shadow-xl transition duration-300" style="--d: 0.1s"
+          >
+            <div class="h-48 bg-gradient-to-br from-violet-800 to-purple-600 flex items-center justify-center">
+              <svg xmlns="http://www.w3.org/2000/svg" class="w-16 h-16 text-violet-200 opacity-60" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M8 10h.01M12 10h.01M16 10h.01M9 16H5a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v8a2 2 0 01-2 2h-5l-5 5v-5z" />
+              </svg>
+            </div>
+            <div class="p-6">
+              <div class="flex items-center gap-2">
+                <h3 class="font-bold text-lg text-blue-950">Tourism Chatbot (LLM)</h3>
+              </div>
+              <p class="text-sm text-slate-500 mt-2">Tourism assistant chatbot powered by an LLM using the Gemini API.</p>
+              <div class="flex flex-wrap gap-2 mt-4">
+                <span class="badge">Python</span>
+                <span class="badge">Gemini API</span>
+                <span class="badge">LLM</span>
+              </div>
+              <span class="inline-block mt-4 text-sm font-semibold text-blue-600">View repository →</span>
+            </div>
+          </a>
+
+          <!-- Project 3: Google-Maps-Review-Scrapper-Id -->
+          <a
+            href="https://github.com/aldidaim21/Google-Maps-Review-Scrapper-Id"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="reveal project-card block bg-white rounded-3xl shadow-sm border border-slate-200 overflow-hidden hover:-translate-y-3 hover:shadow-xl transition duration-300" style="--d: 0.2s"
+          >
+            <div class="h-48 bg-gradient-to-br from-slate-700 to-slate-500 flex items-center justify-center">
+              <svg xmlns="http://www.w3.org/2000/svg" class="w-16 h-16 text-slate-300 opacity-60" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" />
+              </svg>
+            </div>
+            <div class="p-6">
+              <div class="flex items-center gap-2">
+                <h3 class="font-bold text-lg text-blue-950">Google Maps Review Scraper</h3>
+              </div>
+              <p class="text-sm text-slate-500 mt-2">Scraper for collecting Google Maps reviews for sentiment and business analysis.</p>
+              <div class="flex flex-wrap gap-2 mt-4">
+                <span class="badge">Python</span>
+                <span class="badge">Web Scraping</span>
+                <span class="badge">Data Collection</span>
+              </div>
+              <span class="inline-block mt-4 text-sm font-semibold text-blue-600">View repository →</span>
+            </div>
+          </a>
+
+          <!-- Project 4: DashboardCovid-Aldi -->
+          <a
+            href="https://github.com/aldidaim21/DashboardCovid-Aldi"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="reveal project-card block bg-white rounded-3xl shadow-sm border border-slate-200 overflow-hidden hover:-translate-y-3 hover:shadow-xl transition duration-300"
+          >
+            <div class="h-48 bg-gradient-to-br from-blue-950 to-blue-700 flex items-center justify-center">
+              <svg xmlns="http://www.w3.org/2000/svg" class="w-16 h-16 text-blue-200 opacity-60" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z" />
+              </svg>
+            </div>
+            <div class="p-6">
+              <div class="flex items-center gap-2">
+                <h3 class="font-bold text-lg text-blue-950">COVID-19 Dashboard</h3>
+              </div>
+              <p class="text-sm text-slate-500 mt-2">Interactive data dashboard visualizing COVID-19 data built with Python.</p>
+              <div class="flex flex-wrap gap-2 mt-4">
+                <span class="badge">Python</span>
+                <span class="badge">Dashboard</span>
+                <span class="badge">Visualization</span>
+              </div>
+              <span class="inline-block mt-4 text-sm font-semibold text-blue-600">View repository →</span>
+            </div>
+          </a>
+
+          <!-- GitHub CTA -->
+          <a
+            href="https://github.com/aldidaim21?tab=repositories"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="reveal project-card bg-white rounded-3xl shadow-sm border border-dashed border-slate-300 overflow-hidden hover:-translate-y-3 hover:shadow-xl transition duration-300 flex flex-col items-center justify-center text-center p-10 lg:col-span-2"
+            style="--d: 0.2s; min-height: 20rem"
+          >
+            <div style="font-size: 2.4rem">🚀</div>
+            <h3 class="font-bold text-lg text-blue-950 mt-3">More on GitHub</h3>
+            <p class="text-sm text-slate-500 mt-2">
+              34 repositories and counting — explore all my code and experiments.
+            </p>
+            <span class="badge mt-4">github.com/aldidaim21 →</span>
+          </a>
+        </div>
+
+        <!-- GitHub Stats -->
+        <div class="mt-20">
+          <div class="text-center mb-10 reveal">
+            <h4 class="text-blue-600 font-bold uppercase tracking-widest text-sm">
+              Open Source
+            </h4>
+            <h3 class="text-2xl font-bold text-blue-950 mt-2">GitHub Activity</h3>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-6 items-center justify-items-center">
+            <a
+              href="https://github.com/aldidaim21"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="reveal block w-full max-w-md hover:-translate-y-1 transition duration-300"
+            >
+              <img
+                src="https://github-readme-stats.vercel.app/api?username=aldidaim21&show_icons=true&hide_border=true&theme=default&title_color=1e3a8a&icon_color=2563eb&text_color=334155&bg_color=ffffff"
+                alt="Aldi's GitHub stats"
+                class="w-full rounded-2xl shadow-sm border border-slate-200"
+                loading="lazy"
+              />
+            </a>
+            <a
+              href="https://github.com/aldidaim21?tab=repositories"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="reveal block w-full max-w-md hover:-translate-y-1 transition duration-300"
+              style="--d: 0.1s"
+            >
+              <img
+                src="https://github-readme-stats.vercel.app/api/top-langs/?username=aldidaim21&layout=compact&hide_border=true&title_color=1e3a8a&text_color=334155&bg_color=ffffff&langs_count=8"
+                alt="Aldi's most used languages"
+                class="w-full rounded-2xl shadow-sm border border-slate-200"
+                loading="lazy"
+              />
+            </a>
+          </div>
+
+          <div class="reveal flex justify-center mt-6" style="--d: 0.2s">
+            <img
+              src="https://streak-stats.demolab.com?user=aldidaim21&hide_border=true&background=FFFFFF&ring=2563EB&fire=2563EB&currStreakLabel=1E3A8A&sideLabels=334155&currStreakNum=1E3A8A&sideNums=1E3A8A&dates=64748B"
+              alt="Aldi's GitHub streak"
+              class="w-full max-w-2xl rounded-2xl shadow-sm border border-slate-200"
+              loading="lazy"
+            />
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== PUBLICATIONS ========== -->
+    <section id="publications" class="py-24 bg-white">
+      <div class="max-w-7xl mx-auto px-6">
+        <div class="text-center mb-14 reveal">
+          <h2 class="text-blue-600 font-bold uppercase tracking-widest text-sm">
+            Research
+          </h2>
+          <h3 class="text-3xl font-bold text-blue-950 mt-2">Published Papers</h3>
+          <p class="text-slate-500 mt-4 max-w-xl mx-auto">
+            Academic research published in peer-reviewed national journals,
+            focusing on applied data science and machine learning.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+          <!-- Paper 3 (newest) -->
+          <a
+            href="https://doi.org/10.47709/dsi.v6i1.8284"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="reveal zoom pub-card bg-slate-50 rounded-3xl border border-slate-200 shadow-sm p-8 flex flex-col gap-5 block lg:col-span-2"
+          >
+            <div class="flex items-start justify-between gap-4">
+              <div class="flex-1">
+                <div class="flex flex-wrap gap-2 mb-3">
+                  <span class="inline-block px-3 py-1 rounded-full bg-violet-100 text-violet-700 text-xs font-semibold">DSI Journal</span>
+                  <span class="inline-block px-3 py-1 rounded-full bg-blue-100 text-blue-700 text-xs font-semibold">Vol. 6 No. 1 · 2026</span>
+                  <span class="inline-block px-3 py-1 rounded-full bg-amber-100 text-amber-700 text-xs font-semibold">Newest</span>
+                </div>
+                <h3 class="font-bold text-blue-950 text-lg leading-snug">
+                  Implementasi K-Means untuk Analisis Manajemen SDM dan Aset
+                  Non-Medis Berbasis Web di PT XYZ
+                </h3>
+                <p class="text-slate-500 text-sm mt-2">
+                  Aldi Daim Fauzan, Woro Isti Rahayu, Noviana Riza
+                </p>
+              </div>
+              <div class="flex-shrink-0 w-10 h-10 bg-violet-50 rounded-xl flex items-center justify-center text-violet-600">
+                <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
+                </svg>
+              </div>
+            </div>
+            <p class="text-slate-600 text-sm leading-relaxed">
+              Built a web-based analytics system for HR and non-medical asset
+              management, combining Laravel (CRUD and API) with a Streamlit
+              dashboard. K-Means clustering segments employees and hardware;
+              the Elbow Method gave an optimal K=3 with a Silhouette Score of
+              0.639.
+            </p>
+            <div class="flex flex-wrap gap-2 pt-2 border-t border-slate-200">
+              <span class="text-xs text-slate-400 font-medium">K-Means</span>
+              <span class="text-slate-300">•</span>
+              <span class="text-xs text-slate-400 font-medium">Clustering</span>
+              <span class="text-slate-300">•</span>
+              <span class="text-xs text-slate-400 font-medium">Laravel</span>
+              <span class="text-slate-300">•</span>
+              <span class="text-xs text-slate-400 font-medium">Streamlit</span>
+              <span class="text-slate-300">•</span>
+              <span class="text-xs text-slate-400 font-medium">Data Analytics</span>
+            </div>
+            <div class="text-xs text-slate-400">
+              Pages 81–90 · DOI: 10.47709/dsi.v6i1.8284
+            </div>
+          </a>
+
+          <!-- Paper 1 -->
+          <a
+            href="https://journals.telkomuniversity.ac.id/dinda/article/view/9908"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="reveal left pub-card bg-slate-50 rounded-3xl border border-slate-200 shadow-sm p-8 flex flex-col gap-5 block"
+          >
+            <div class="flex items-start justify-between gap-4">
+              <div class="flex-1">
+                <div class="flex flex-wrap gap-2 mb-3">
+                  <span class="inline-block px-3 py-1 rounded-full bg-emerald-100 text-emerald-700 text-xs font-semibold">DINDA Journal</span>
+                  <span class="inline-block px-3 py-1 rounded-full bg-blue-100 text-blue-700 text-xs font-semibold">Vol. 6 No. 1 · 2026</span>
+                  <span class="inline-block px-3 py-1 rounded-full bg-slate-100 text-slate-600 text-xs font-semibold">Sinta 4</span>
+                </div>
+                <h3 class="font-bold text-blue-950 text-lg leading-snug">
+                  Waste Classification Dashboard Using TensorFlow and
+                  Convolutional Neural Network (CNN) for Sustainable Waste
+                  Management
+                </h3>
+                <p class="text-slate-500 text-sm mt-2">
+                  Aldi Daim Fauzan, Muhamad Rafif Al Hafizh, Woro Isti Rahayu,
+                  Noviana Riza
+                </p>
+              </div>
+              <div class="flex-shrink-0 w-10 h-10 bg-blue-50 rounded-xl flex items-center justify-center text-blue-600">
+                <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
+                </svg>
+              </div>
+            </div>
+            <p class="text-slate-600 text-sm leading-relaxed">
+              Developed a ResNet50-based CNN model achieving 91% accuracy for
+              waste classification, optimized with TFLite and deployed as a
+              Flask web dashboard for real-time waste identification.
+            </p>
+            <div class="flex flex-wrap gap-2 pt-2 border-t border-slate-200">
+              <span class="text-xs text-slate-400 font-medium">CNN</span>
+              <span class="text-slate-300">•</span>
+              <span class="text-xs text-slate-400 font-medium">TensorFlow</span>
+              <span class="text-slate-300">•</span>
+              <span class="text-xs text-slate-400 font-medium">TFLite</span>
+              <span class="text-slate-300">•</span>
+              <span class="text-xs text-slate-400 font-medium">Flask</span>
+              <span class="text-slate-300">•</span>
+              <span class="text-xs text-slate-400 font-medium">Deep Learning</span>
+            </div>
+            <div class="text-xs text-slate-400">
+              Published: February 24, 2026 · DOI: 10.20895/dinda.v6i1.9908
+            </div>
+          </a>
+
+          <!-- Paper 2 -->
+          <a
+            href="https://jurnal.itscience.org/index.php/dsi/article/view/5748"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="reveal right pub-card bg-slate-50 rounded-3xl border border-slate-200 shadow-sm p-8 flex flex-col gap-5 block"
+          >
+            <div class="flex items-start justify-between gap-4">
+              <div class="flex-1">
+                <div class="flex flex-wrap gap-2 mb-3">
+                  <span class="inline-block px-3 py-1 rounded-full bg-violet-100 text-violet-700 text-xs font-semibold">DSI Journal</span>
+                  <span class="inline-block px-3 py-1 rounded-full bg-blue-100 text-blue-700 text-xs font-semibold">Vol. 5 No. 1 · 2025</span>
+                  <span class="inline-block px-3 py-1 rounded-full bg-slate-100 text-slate-600 text-xs font-semibold">Sinta 5</span>
+                </div>
+                <h3 class="font-bold text-blue-950 text-lg leading-snug">
+                  Web Scraping Data Ulasan Pelanggan untuk Kemajuan Bisnis
+                  E-Commerce pada Official Store dan Non-Official Store dengan
+                  Pendekatan Natural Language Processing
+                </h3>
+                <p class="text-slate-500 text-sm mt-2">
+                  Muhamad Rafif Al Hafizh, Aldi Daim Fauzan, Woro Isti Rahayu,
+                  Kiki Mustaqim, Rahma Hanum
+                </p>
+              </div>
+              <div class="flex-shrink-0 w-10 h-10 bg-violet-50 rounded-xl flex items-center justify-center text-violet-600">
+                <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
+                </svg>
+              </div>
+            </div>
+            <p class="text-slate-600 text-sm leading-relaxed">
+              Applied web scraping techniques to collect customer reviews from
+              Tokopedia's official and non-official stores, then performed
+              sentiment analysis using NLTK and TextBlob to objectively compare
+              customer satisfaction.
+            </p>
+            <div class="flex flex-wrap gap-2 pt-2 border-t border-slate-200">
+              <span class="text-xs text-slate-400 font-medium">Web Scraping</span>
+              <span class="text-slate-300">•</span>
+              <span class="text-xs text-slate-400 font-medium">NLP</span>
+              <span class="text-slate-300">•</span>
+              <span class="text-xs text-slate-400 font-medium">Sentiment Analysis</span>
+              <span class="text-slate-300">•</span>
+              <span class="text-xs text-slate-400 font-medium">Python</span>
+            </div>
+            <div class="text-xs text-slate-400">
+              Published: June 16, 2025 · DOI: 10.47709/dsi.v5i1.5748
+            </div>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== WRITING (MEDIUM) ========== -->
+    <section id="writing" class="py-24 bg-slate-50">
+      <div class="max-w-7xl mx-auto px-6">
+        <div class="text-center mb-14 reveal">
+          <h2 class="text-blue-600 font-bold uppercase tracking-widest text-sm">Writing</h2>
+          <h3 class="text-3xl font-bold text-blue-950 mt-2">Articles on Medium</h3>
+          <p class="text-slate-500 mt-4 max-w-xl mx-auto">
+            Practical tutorials from my time as a lab assistant — web development
+            with Python Flask, from MVC basics to authentication.
+          </p>
+        </div>
+        <div class="grid grid-cols-1 gap-8 sm:grid-cols-2 lg:grid-cols-3">
+          <a
+            href="https://medium.com/@aldidaimfauzan15/implementasi-login-logout-dan-proteksi-halaman-menggunakan-flask-login-62b2bf7b2c3c"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="reveal group block overflow-hidden rounded-3xl border border-slate-200 bg-white shadow-sm transition duration-300 hover:-translate-y-2 hover:shadow-xl"
+            style="--d: 0.00s"
+          >
+            <div class="h-40 overflow-hidden bg-gradient-to-br from-slate-900 to-slate-700">
+              <img src="https://cdn-images-1.medium.com/max/1024/1*YoEm-HE2cK0_1LEqAq8lpw.jpeg" alt="" loading="lazy" referrerpolicy="no-referrer" class="h-full w-full object-cover transition duration-500 group-hover:scale-105" onerror="this.remove()" />
+            </div>
+            <div class="p-6">
+              <div class="flex flex-wrap items-center gap-2 text-xs text-slate-400">
+                <span class="badge">Flask · Auth</span><span>23 Jan 2026</span><span>·</span><span>7 min read</span>
+              </div>
+              <h3 class="mt-3 font-bold text-blue-950 leading-snug">Implementasi Login, Logout, dan Proteksi Halaman Menggunakan Flask-Login</h3>
+              <p class="mt-2 text-sm text-slate-500">Adding login, logout, and page protection to a Flask app with Flask-Login.</p>
+              <span class="mt-4 inline-block text-sm font-semibold text-blue-600">Read on Medium →</span>
+            </div>
+          </a>
+          <a
+            href="https://medium.com/@aldidaimfauzan15/membuat-halaman-admin-pada-aplikasi-flask-pemro-1-0a72b33dc3bb"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="reveal group block overflow-hidden rounded-3xl border border-slate-200 bg-white shadow-sm transition duration-300 hover:-translate-y-2 hover:shadow-xl"
+            style="--d: 0.08s"
+          >
+            <div class="h-40 overflow-hidden bg-gradient-to-br from-slate-900 to-slate-700">
+              <img src="https://cdn-images-1.medium.com/max/1024/1*OAM8PPM9iqmScNTagZmcYA.png" alt="" loading="lazy" referrerpolicy="no-referrer" class="h-full w-full object-cover transition duration-500 group-hover:scale-105" onerror="this.remove()" />
+            </div>
+            <div class="p-6">
+              <div class="flex flex-wrap items-center gap-2 text-xs text-slate-400">
+                <span class="badge">Flask · Admin</span><span>08 Jan 2026</span><span>·</span><span>7 min read</span>
+              </div>
+              <h3 class="mt-3 font-bold text-blue-950 leading-snug">Membuat Halaman Admin Pada Aplikasi Flask (Pemro 1)</h3>
+              <p class="mt-2 text-sm text-slate-500">Building an admin page and authentication on top of a Flask CRUD app.</p>
+              <span class="mt-4 inline-block text-sm font-semibold text-blue-600">Read on Medium →</span>
+            </div>
+          </a>
+          <a
+            href="https://medium.com/@aldidaimfauzan15/membuat-halaman-dan-fungsi-hapus-dan-edit-pemograman-1-16e847ce88e1"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="reveal group block overflow-hidden rounded-3xl border border-slate-200 bg-white shadow-sm transition duration-300 hover:-translate-y-2 hover:shadow-xl"
+            style="--d: 0.16s"
+          >
+            <div class="h-40 overflow-hidden bg-gradient-to-br from-slate-900 to-slate-700">
+              <img src="https://cdn-images-1.medium.com/max/1024/1*l4ZVn_8FekJPrcjuMJa7kg.png" alt="" loading="lazy" referrerpolicy="no-referrer" class="h-full w-full object-cover transition duration-500 group-hover:scale-105" onerror="this.remove()" />
+            </div>
+            <div class="p-6">
+              <div class="flex flex-wrap items-center gap-2 text-xs text-slate-400">
+                <span class="badge">Flask · CRUD</span><span>02 Jan 2026</span><span>·</span><span>5 min read</span>
+              </div>
+              <h3 class="mt-3 font-bold text-blue-950 leading-snug">Membuat halaman dan fungsi Hapus dan edit (Pemograman 1)</h3>
+              <p class="mt-2 text-sm text-slate-500">Completing the CRUD flow with edit and delete features.</p>
+              <span class="mt-4 inline-block text-sm font-semibold text-blue-600">Read on Medium →</span>
+            </div>
+          </a>
+          <a
+            href="https://medium.com/@aldidaimfauzan15/membuat-halaman-tambah-buku-form-input-a4cc58149083"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="reveal group block overflow-hidden rounded-3xl border border-slate-200 bg-white shadow-sm transition duration-300 hover:-translate-y-2 hover:shadow-xl"
+            style="--d: 0.00s"
+          >
+            <div class="h-40 overflow-hidden bg-gradient-to-br from-slate-900 to-slate-700">
+              <img src="https://cdn-images-1.medium.com/max/1024/1*0XiBUySNGLsXItLlBqN-dg.png" alt="" loading="lazy" referrerpolicy="no-referrer" class="h-full w-full object-cover transition duration-500 group-hover:scale-105" onerror="this.remove()" />
+            </div>
+            <div class="p-6">
+              <div class="flex flex-wrap items-center gap-2 text-xs text-slate-400">
+                <span class="badge">Flask · MVC</span><span>20 Dec 2025</span><span>·</span><span>5 min read</span>
+              </div>
+              <h3 class="mt-3 font-bold text-blue-950 leading-snug">Membuat Halaman Tambah Buku (Form input)</h3>
+              <p class="mt-2 text-sm text-slate-500">Creating an add-data form in an MVC-based web app.</p>
+              <span class="mt-4 inline-block text-sm font-semibold text-blue-600">Read on Medium →</span>
+            </div>
+          </a>
+          <a
+            href="https://medium.com/@aldidaimfauzan15/menghubungkan-aplikasi-mvc-flask-dengan-database-mysql-ee600ce219c0"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="reveal group block overflow-hidden rounded-3xl border border-slate-200 bg-white shadow-sm transition duration-300 hover:-translate-y-2 hover:shadow-xl"
+            style="--d: 0.08s"
+          >
+            <div class="h-40 overflow-hidden bg-gradient-to-br from-slate-900 to-slate-700">
+              <img src="https://cdn-images-1.medium.com/max/1024/0*ziBINqWZON59a8CJ.png" alt="" loading="lazy" referrerpolicy="no-referrer" class="h-full w-full object-cover transition duration-500 group-hover:scale-105" onerror="this.remove()" />
+            </div>
+            <div class="p-6">
+              <div class="flex flex-wrap items-center gap-2 text-xs text-slate-400">
+                <span class="badge">Flask · MySQL</span><span>11 Dec 2025</span><span>·</span><span>4 min read</span>
+              </div>
+              <h3 class="mt-3 font-bold text-blue-950 leading-snug">Menghubungkan Aplikasi MVC Flask Dengan DataBase MYSQL</h3>
+              <p class="mt-2 text-sm text-slate-500">Connecting a Flask MVC app to a MySQL database with SQLAlchemy.</p>
+              <span class="mt-4 inline-block text-sm font-semibold text-blue-600">Read on Medium →</span>
+            </div>
+          </a>
+          <a
+            href="https://medium.com/@aldidaimfauzan15"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="reveal flex flex-col items-center justify-center rounded-3xl border border-dashed border-slate-300 bg-white p-10 text-center transition duration-300 hover:-translate-y-2 hover:shadow-xl"
+            style="--d: 0.16s; min-height: 18rem"
+          >
+            <div style="font-size: 2.4rem">✍️</div>
+            <h3 class="mt-3 font-bold text-lg text-blue-950">More on Medium</h3>
+            <p class="mt-2 text-sm text-slate-500">Tutorials on Python, Flask, and web development — all articles in one place.</p>
+            <span class="badge mt-4">medium.com/@aldidaimfauzan15 →</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== CONTACT ========== -->
+    <section id="contact" class="py-24 bg-slate-50">
+      <div class="max-w-7xl mx-auto px-6">
+        <div class="max-w-2xl mx-auto text-center reveal zoom">
+          <h2 class="text-blue-600 font-bold uppercase tracking-widest text-sm mb-3">
+            Get In Touch
+          </h2>
+          <h3 class="text-4xl font-bold text-blue-950 mb-6">Let's Work Together</h3>
+          <p class="text-slate-600 text-lg mb-10">
+            Whether it's a data project, machine learning collaboration, or just
+            a chat about tech — feel free to reach out.
+          </p>
+          <div class="flex flex-wrap justify-center gap-4">
+            <a
+              href="https://www.linkedin.com/in/aldidaim"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="btn-glow inline-flex items-center gap-2 px-8 py-4 rounded-xl bg-blue-950 text-white font-bold hover:bg-blue-800 hover:shadow-lg transition duration-300"
+            >
+              <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="currentColor" viewBox="0 0 24 24">
+                <path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.761 0 5-2.239 5-5v-14c0-2.761-2.239-5-5-5zm-11 19h-3v-10h3v10zm-1.5-11.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.784 1.764-1.75 1.764zm13.5 11.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-10h3v1.528c1.396-2.586 7-2.777 7 2.476v5.996z" />
+              </svg>
+              LinkedIn
+            </a>
+            <a
+              href="https://github.com/aldidaim21"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="inline-flex items-center gap-2 px-8 py-4 rounded-xl border border-slate-300 text-slate-700 font-bold hover:bg-white hover:shadow-md transition duration-300"
+            >
+              <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="currentColor" viewBox="0 0 24 24">
+                <path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z" />
+              </svg>
+              GitHub
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== FOOTER ========== -->
+    <footer class="py-8 bg-white border-t border-slate-200">
+      <div class="max-w-7xl mx-auto px-6 text-center">
+        <p class="text-slate-400 text-sm">
+          © 2026 Aldi Daim Fauzan. Built with passion for data.
+        </p>
+      </div>
+    </footer>
+
+    <!-- ========== MOBILE MENU ========== -->
+    <div id="mobileMenu" class="fixed inset-0 z-40 hidden">
+      <div id="overlay" class="absolute inset-0 bg-black/40 backdrop-blur-sm"></div>
+      <div
+        id="menuSheet"
+        class="absolute bottom-0 left-0 w-full bg-white rounded-t-3xl p-8 translate-y-full transition-transform duration-300"
+      >
+        <nav class="flex flex-col gap-6 text-lg font-semibold">
+          <a href="#home" class="mobile-link">Home</a>
+          <a href="#about" class="mobile-link">About</a>
+          <a href="#experience" class="mobile-link">Experience</a>
+          <a href="#tech-stack" class="mobile-link">Skills</a>
+          <a href="#projects" class="mobile-link">Projects</a>
+          <a href="#publications" class="mobile-link">Publications</a>
+          <a href="#writing" class="mobile-link">Writing</a>
+          <a href="#contact" class="mobile-link">Contact</a>
+        </nav>
+      </div>
+    </div>
+
+    <!-- ========== SCRIPTS ========== -->
+    <script>
+      const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+      // Navbar + progress bar
+      const navbar = document.getElementById("navbar");
+      const progress = document.getElementById("progress");
+      const onScroll = () => {
+        navbar.classList.toggle("scrolled", window.scrollY > 20);
+        const h = document.documentElement.scrollHeight - window.innerHeight;
+        progress.style.width = (h > 0 ? (window.scrollY / h) * 100 : 0) + "%";
+      };
+      window.addEventListener("scroll", onScroll, { passive: true });
+      onScroll();
+
+      // Hamburger
+      const hamburger = document.getElementById("hamburger");
+      const mobileMenu = document.getElementById("mobileMenu");
+      const menuSheet = document.getElementById("menuSheet");
+      const overlay = document.getElementById("overlay");
+
+      hamburger.addEventListener("click", () => {
+        mobileMenu.classList.remove("hidden");
+        setTimeout(() => menuSheet.classList.remove("translate-y-full"), 10);
+      });
+      const closeMenu = () => {
+        menuSheet.classList.add("translate-y-full");
+        setTimeout(() => mobileMenu.classList.add("hidden"), 300);
+      };
+      overlay.addEventListener("click", closeMenu);
+      document
+        .querySelectorAll(".mobile-link")
+        .forEach((l) => l.addEventListener("click", closeMenu));
+
+      // Reveal on scroll (+ stagger inside the tech grid)
+      document.querySelectorAll("#techGrid .reveal").forEach((el, i) => {
+        el.style.setProperty("--d", (i % 4) * 0.08 + "s");
+      });
+      const io = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((e) => {
+            if (e.isIntersecting) {
+              e.target.classList.add("in");
+              io.unobserve(e.target);
+            }
+          });
+        },
+        { threshold: 0.12 }
+      );
+      document.querySelectorAll(".reveal").forEach((el) => io.observe(el));
+
+      // Count-up numbers
+      const countIO = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((e) => {
+            if (!e.isIntersecting) return;
+            const el = e.target;
+            const target = parseFloat(el.dataset.count);
+            const dec = parseInt(el.dataset.dec || "0", 10);
+            if (reduceMotion) {
+              el.textContent = target.toFixed(dec);
+            } else {
+              const t0 = performance.now();
+              const dur = 1600;
+              const tick = (t) => {
+                const p = Math.min((t - t0) / dur, 1);
+                const eased = 1 - Math.pow(1 - p, 3);
+                el.textContent = (target * eased).toFixed(dec);
+                if (p < 1) requestAnimationFrame(tick);
+              };
+              requestAnimationFrame(tick);
+            }
+            countIO.unobserve(el);
+          });
+        },
+        { threshold: 0.6 }
+      );
+      document.querySelectorAll("[data-count]").forEach((el) => countIO.observe(el));
+
+      // Typing effect for roles
+      const roles = [
+        "Data Scientist",
+        "Business Data Analyst",
+        "Machine Learning Enthusiast",
+        "Computer Vision Builder",
+      ];
+      const typed = document.getElementById("typed");
+      if (reduceMotion) {
+        typed.textContent = roles.slice(0, 2).join(" | ");
+      } else {
+        let r = 0, c = 0, deleting = false;
+        const type = () => {
+          const word = roles[r];
+          typed.textContent = word.slice(0, c);
+          let delay = deleting ? 40 : 85;
+          if (!deleting && c === word.length) { deleting = true; delay = 1600; }
+          else if (deleting && c === 0) { deleting = false; r = (r + 1) % roles.length; delay = 350; }
+          c += deleting ? -1 : 1;
+          setTimeout(type, delay);
+        };
+        type();
+      }
+
+      // Duplicate the logo marquee so it loops seamlessly
+      const track = document.getElementById("logoTrack");
+      if (track) {
+        Array.from(track.children).forEach((n) => track.appendChild(n.cloneNode(true)));
+      }
+
+      // 3D tilt on the hero photo and experience card
+      if (!reduceMotion && window.matchMedia("(hover: hover)").matches) {
+        const attachTilt = (el, max) => {
+          el.addEventListener("mousemove", (e) => {
+            const r = el.getBoundingClientRect();
+            const x = (e.clientX - r.left) / r.width - 0.5;
+            const y = (e.clientY - r.top) / r.height - 0.5;
+            el.style.transform = `rotateY(${x * max}deg) rotateX(${-y * max}deg)`;
+          });
+          el.addEventListener("mouseleave", () => (el.style.transform = ""));
+        };
+        const stage = document.getElementById("stage");
+        if (stage) {
+          stage.addEventListener("mousemove", (e) => {
+            const r = stage.getBoundingClientRect();
+            stage.style.setProperty("--mx", ((e.clientX - r.left) / r.width - 0.5).toFixed(3));
+            stage.style.setProperty("--my", ((e.clientY - r.top) / r.height - 0.5).toFixed(3));
+          });
+          stage.addEventListener("mouseleave", () => {
+            stage.style.setProperty("--mx", 0);
+            stage.style.setProperty("--my", 0);
+          });
+        }
+        document.querySelectorAll(".exp-card").forEach((c) => attachTilt(c, 3));
+      }
+    </script>
+  </body>
+</html>
