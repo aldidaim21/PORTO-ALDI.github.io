@@ -750,6 +750,64 @@
       html.dark #themeBtn { background: #121a2d; border-color: #26324a; }
       html.dark .lock-overlay p { color: #f1f5f9; }
 
+      /* ---------- Speech bubble stays on screen ---------- */
+      #cat .bubble { left: 0; translate: 0 6px; }
+      #cat.talk .bubble { translate: 0 0; }
+      #cat .bubble::after { left: 40px; }
+      #cat.side-r .bubble { left: auto; right: 0; }
+      #cat.side-r .bubble::after { left: auto; right: 40px; transform: rotate(45deg); }
+
+      /* ---------- Mobile ---------- */
+      @media (max-width: 1023px) {
+        #rpsSidePanel > .border-t { border-top: 0; margin-top: 0; padding-top: 0; }
+        #rpsStage #rpsCamWrap { margin: 12px auto; max-width: 340px; }
+        #rpsStage #rpsCamWrap > .mono { display: none; }
+        #rpsStage #rpsCam { aspect-ratio: auto; height: 200px; }
+        #rpsStage #rpsCamWrap .rps-actions { justify-content: center; }
+        #rpsStage #rpsCamWrap .rps-main { flex: 1; min-height: 46px; }
+      }
+      @media (max-width: 640px) {
+        #playground { padding-top: 3.5rem; padding-bottom: 3.5rem; }
+        #playground > div { padding-left: 14px; padding-right: 14px; }
+        .pg-card { padding: 1rem; }
+        .rps-hand { font-size: clamp(4.5rem, 22vw, 6.5rem); }
+        #rpsFace { font-size: 2rem; }
+        .rps-btns { gap: 10px; }
+        .rps-btn { flex: 1; width: auto; max-width: 110px; height: 72px; touch-action: manipulation; }
+        .rps-btn:hover { transform: none; }
+        .rps-btn:active { transform: scale(.92); border-color: #2563eb; }
+
+        .cell-bar { gap: 7px; margin-bottom: 20px; padding: 6px 6px 6px 10px; font-size: .66rem; }
+        .cell-run { padding: 8px 10px; }
+
+        #home { padding-top: 6.5rem; padding-bottom: 3.5rem; }
+        #home .reveal.flex.gap-4 { gap: .75rem; flex-wrap: nowrap; }
+        #home .reveal.flex.gap-4 > a { flex: 1; justify-content: center; padding: .9rem .5rem; font-size: .9rem; }
+        #home h1 { font-size: 2.6rem; }
+        #home .live-dot + * , #home span.rounded-full.bg-blue-100 { font-size: .75rem; }
+        .stat { padding: 1rem .75rem; }
+        .stat .num { font-size: 1.8rem; }
+        .dash { padding: 12px; }
+        .kpi { padding: 8px; }
+        .kpi b { font-size: 1.2rem; }
+        .kpi span { font-size: .6rem; line-height: 1.3; }
+        .dash-wrap { width: 96%; }
+        .exp-card { padding: 1.25rem; }
+        .kpi > span { display: block; margin-top: 2px; }
+        #home .stage { height: 410px; }
+        #home .chip.c2 { bottom: -2%; }
+        #playground { padding-top: 5.5rem; }
+        #playground h3 { font-size: 1.55rem; line-height: 1.25; }
+        #playground p.max-w-xl { font-size: .9rem; margin-top: .6rem; }
+        footer { padding-bottom: 76px; }
+
+        #cat { width: 78px; height: 60px; bottom: 2px; }
+        #cat .bubble { bottom: 62px; font-size: .74rem; padding: 6px 10px; white-space: normal; width: max-content; max-width: 190px; }
+        #cat .bubble::after { left: 24px; }
+        #cat.side-r .bubble::after { left: auto; right: 24px; }
+        #cat .zzz { left: 30px; top: 0; font-size: 12px; }
+      }
+
       @media (prefers-reduced-motion: reduce) {
         *, *::before, *::after {
           animation: none !important;
@@ -1439,13 +1497,14 @@
               <div class="rps-side" id="rpsSideCat"><span class="rps-hand" id="rpsCat">✊</span><div class="mono text-xs text-slate-500 mt-2">cat</div></div>
             </div>
             <div id="rpsCall" class="mt-4" aria-live="polite">Pick your weapon!</div>
-            <div class="flex justify-center gap-4 mt-3">
+            <div class="rps-btns flex justify-center gap-4 mt-3">
               <button type="button" class="rps-btn" data-move="0" aria-label="Rock">✊</button>
               <button type="button" class="rps-btn" data-move="1" aria-label="Paper">✋</button>
               <button type="button" class="rps-btn" data-move="2" aria-label="Scissors">✌️</button>
             </div>
           </div>
-          <div class="pg-card reveal" style="--d: 0.1s">
+          <div class="pg-card reveal" style="--d: 0.1s" id="rpsSidePanel">
+            <div id="rpsCamWrap">
             <div class="mono text-xs text-slate-500 mb-2">camera.detect_hand()</div>
             <div id="rpsCam">
               <video id="rpsVideo" playsinline muted></video>
@@ -1453,9 +1512,10 @@
               <div id="rpsCamHint">Camera is off. Your video stays on your device and is never uploaded.</div>
               <div id="rpsSeen"></div>
             </div>
-            <div class="flex flex-wrap gap-2 mt-3">
+            <div class="rps-actions flex flex-wrap gap-2 mt-3">
               <button type="button" class="rps-main" id="rpsCamBtn">📷 Start camera</button>
               <button type="button" class="rps-main" id="rpsShoot" disabled>✊ Shoot!</button>
+            </div>
             </div>
             <div class="mt-5 border-t border-slate-200 pt-4">
               <div class="mono text-xs text-slate-500 mb-2">cat.predict(your_next_move)</div>
@@ -2317,7 +2377,8 @@
         const place = () => {
           const h = document.documentElement.scrollHeight - window.innerHeight;
           const p = h > 0 ? window.scrollY / h : 0;
-          cat.style.left = p * (window.innerWidth - cat.offsetWidth) + "px";
+          cat.style.left = p * (document.documentElement.clientWidth - cat.offsetWidth) + "px";
+          cat.classList.toggle("side-r", p > 0.5);
         };
         let ticking = false, sincePaw = 0;
         window.addEventListener(
@@ -2819,6 +2880,17 @@
         // turn the camera off when the visitor scrolls away
         new IntersectionObserver((es) => es.forEach((e) => { if (!e.isIntersecting && stream) stopCam(); })).observe($("playground"));
         showProbs();
+
+        // small screens: keep camera, hands and result together
+        const small = window.matchMedia("(max-width: 1023px)");
+        const placeCam = () => {
+          const wrap = $("rpsCamWrap");
+          if (small.matches) $("rpsStage").appendChild(wrap);
+          else $("rpsSidePanel").prepend(wrap);
+          if (stream) video.play();
+        };
+        small.addEventListener("change", placeCam);
+        placeCam();
       })();
     </script>
   </body>
