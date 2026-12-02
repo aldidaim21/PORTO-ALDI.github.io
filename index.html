@@ -93,6 +93,16 @@
       }
     </script>
 
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet" />
+    <script>
+      (() => {
+        let t = null;
+        try { t = localStorage.getItem("theme"); } catch (e) {}
+        if (t === "dark" || (!t && window.matchMedia("(prefers-color-scheme: dark)").matches))
+          document.documentElement.classList.add("dark");
+      })();
+    </script>
+
     <style>
       :root {
         --blue-950: #172554;
@@ -660,6 +670,86 @@
       .lock-wait { animation: lockWait 2.2s ease-in-out infinite; }
       @keyframes lockWait { 50% { translate: 0 -6px; } }
 
+      /* ---------- Notebook cells ---------- */
+      body { background-image: radial-gradient(rgba(100,116,139,.13) 1px, transparent 1px); background-size: 22px 22px; }
+      .mono { font-family: "JetBrains Mono", ui-monospace, Menlo, monospace; }
+      .cell-bar {
+        display: flex; align-items: center; gap: 10px; max-width: 56rem; margin: 0 auto 28px; padding: 8px 8px 8px 14px;
+        border: 1px solid #e2e8f0; border-left: 4px solid #2563eb; border-radius: 12px; background: #fff;
+        font: 600 .8rem/1.4 "JetBrains Mono", ui-monospace, Menlo, monospace; text-align: left; letter-spacing: 0;
+        box-shadow: 0 4px 14px rgba(15,23,42,.06);
+      }
+      .cell-in { color: #2563eb; white-space: nowrap; }
+      .cell-code { color: #334155; flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+      .cell-out { color: #15803d; white-space: nowrap; font-weight: 400; }
+      .cell-run { border-radius: 8px; padding: 5px 11px; background: #172554; color: #fff; font: inherit; white-space: nowrap; }
+      .cell-run:hover { background: #2563eb; }
+      .cell-bar.running { border-left-color: #f59e0b; }
+      .cell-bar.running .cell-in { color: #b45309; }
+      @media (max-width: 640px) { .cell-out { display: none; } .cell-bar { font-size: .72rem; } }
+
+      /* ---------- Playground: rock paper scissors ---------- */
+      .pg-card { background: #fff; border: 1px solid #e2e8f0; border-radius: 1.5rem; padding: 1.25rem; }
+      .rps-arena { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 8px; text-align: center; }
+      .rps-hand { font-size: clamp(4rem, 13vw, 7.5rem); line-height: 1.15; display: inline-block; filter: drop-shadow(0 10px 12px rgba(15,23,42,.2)); }
+      #rpsYou { rotate: 90deg; }
+      #rpsCat { rotate: -90deg; scale: -1 1; }
+      .rps-arena.shaking #rpsYou { animation: shakeYou .45s ease-in-out 3; }
+      .rps-arena.shaking #rpsCat { animation: shakeCat .45s ease-in-out 3; }
+      @keyframes shakeYou { 50% { translate: 0 -34px; rotate: 62deg; } }
+      @keyframes shakeCat { 50% { translate: 0 -34px; rotate: -62deg; } }
+      .rps-arena.reveal-hands .rps-hand { animation: handPop .55s cubic-bezier(.3,1.8,.5,1); }
+      @keyframes handPop { from { transform: scale(.3); } }
+      .rps-side.win .rps-hand { filter: drop-shadow(0 0 18px #22c55e); }
+      .rps-side.lose .rps-hand { filter: grayscale(.9); opacity: .55; }
+      #rpsFace { font-size: 2.6rem; display: inline-block; }
+      #rpsFace.pop { animation: facePop .7s ease; }
+      @keyframes facePop { 30% { scale: 1.5; rotate: -15deg; } 60% { rotate: 12deg; } }
+      #rpsCall { font-weight: 800; font-size: clamp(1.2rem, 4vw, 1.9rem); min-height: 2.6rem; color: #172554; text-align: center; }
+      #rpsCall.pop { animation: handPop .35s ease; }
+      .rps-btn { font-size: 2.2rem; width: 76px; height: 76px; border-radius: 20px; border: 2px solid #e2e8f0; background: #fff; transition: transform .15s, border-color .15s; }
+      .rps-btn:hover { transform: translateY(-6px) rotate(-6deg); border-color: #2563eb; }
+      .rps-btn:disabled, .rps-main:disabled { opacity: .5; cursor: default; transform: none; }
+      .rps-main { border-radius: 12px; padding: 10px 18px; background: #172554; color: #fff; font-weight: 700; font-size: .9rem; }
+      #rpsCam { position: relative; aspect-ratio: 4 / 3; border-radius: 16px; overflow: hidden; background: #0f172a; }
+      #rpsVideo, #rpsDraw { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transform: scaleX(-1); }
+      #rpsCamHint { position: absolute; inset: 0; display: grid; place-items: center; padding: 16px; text-align: center; color: #cbd5e1; font-size: .85rem; }
+      #rpsSeen { position: absolute; left: 8px; bottom: 8px; background: rgba(15,23,42,.8); color: #fff; font-size: .75rem; padding: 4px 10px; border-radius: 8px; }
+      #rpsSeen:empty { display: none; }
+      .rps-prob { display: grid; grid-template-columns: 30px 1fr 42px; align-items: center; gap: 8px; font-size: .75rem; }
+      .rps-prob i { display: block; height: 8px; border-radius: 4px; background: #2a78d6; transition: width .5s; }
+      .rps-confetti { position: absolute; left: 50%; top: 45%; pointer-events: none; font-size: 22px; animation: confettiOut 1.3s ease-out forwards; }
+      html.dark #rpsCall { color: #f1f5f9; }
+      html.dark .rps-btn { background: #1c2942; border-color: #26324a; }
+
+      /* ---------- Dark mode ---------- */
+      #themeBtn { width: 40px; height: 40px; border-radius: 12px; border: 1px solid #cbd5e1; background: #fff; font-size: 1.1rem; }
+      html.dark { background: #0b1120; }
+      html.dark body, html.dark body.bg-white { background-color: #0b1120 !important; color: #e2e8f0; }
+      html.dark .bg-white, html.dark .bg-slate-50 { background-color: transparent !important; }
+      html.dark .hero-bg { background: radial-gradient(60rem 30rem at 85% 10%, rgba(37,99,235,.22), transparent 60%), radial-gradient(40rem 24rem at 0% 100%, rgba(245,184,46,.08), transparent 60%); }
+      html.dark .blob { opacity: .12; }
+      html.dark .text-blue-950, html.dark .text-slate-900, html.dark .text-slate-800, html.dark .stat .num, html.dark .kpi b, html.dark .chip strong, html.dark .logo-fallback { color: #f1f5f9 !important; }
+      html.dark .logo-fallback { color: #172554 !important; }
+      html.dark .text-slate-700, html.dark .text-slate-600, html.dark .check-list li, html.dark .nav-link { color: #cbd5e1 !important; }
+      html.dark .text-slate-500, html.dark .text-slate-400, html.dark .chip, html.dark .stat .lbl, html.dark .kpi span { color: #94a3b8 !important; }
+      html.dark .text-blue-900, html.dark .text-blue-700, html.dark .text-blue-600 { color: #7db4ff !important; }
+      html.dark .border-slate-100, html.dark .border-slate-200, html.dark .border-slate-300 { border-color: #26324a !important; }
+      html.dark .stat, html.dark .exp-card, html.dark .pg-card, html.dark .project-card, html.dark .pub-card, html.dark #techGrid > div, html.dark a.reveal.rounded-3xl, html.dark .reveal.rounded-3xl, html.dark .cell-bar, html.dark .chip, html.dark .dash, html.dark .lock-body .rounded-3xl { background: #121a2d !important; border-color: #26324a !important; }
+      html.dark .kpi b span { color: #f1f5f9 !important; }
+      html.dark .bg-blue-100, html.dark .bg-blue-50 { background-color: #1c2942 !important; }
+      html.dark .kpi, html.dark .badge, html.dark .dash-tags span { background: #1c2942 !important; color: #a9ccff !important; }
+      html.dark .logo-box, html.dark .logo-pill { background: #e2e8f0; }
+      html.dark #navbar.scrolled { background: rgba(11,17,32,.9); }
+      html.dark #menuSheet { background: #121a2d !important; }
+      html.dark .mobile-link, html.dark #hamburger span { color: #e2e8f0; }
+      html.dark #hamburger span { background: #e2e8f0; }
+      html.dark .bg-blue-950 { background-color: #2563eb !important; }
+      html.dark .cell-code { color: #cbd5e1; }
+      html.dark .cell-in, html.dark .cell-out { filter: brightness(1.5); }
+      html.dark #themeBtn { background: #121a2d; border-color: #26324a; }
+      html.dark .lock-overlay p { color: #f1f5f9; }
+
       @media (prefers-reduced-motion: reduce) {
         *, *::before, *::after {
           animation: none !important;
@@ -749,11 +839,14 @@
             <a href="#about" class="nav-link">About</a>
             <a href="#experience" class="nav-link">Experience</a>
             <a href="#tech-stack" class="nav-link">Skills</a>
+            <a href="#playground" class="nav-link">Playground</a>
             <a href="#projects" class="nav-link">Projects</a>
             <a href="#publications" class="nav-link">Publications</a>
             <a href="#writing" class="nav-link">Writing</a>
             <a href="#contact" class="nav-link">Contact</a>
           </nav>
+
+          <button id="themeBtn" type="button" aria-label="Toggle dark mode" class="ml-auto mr-4 md:ml-4 md:mr-0">🌙</button>
 
           <button
             id="hamburger"
@@ -777,6 +870,7 @@
       <div class="max-w-7xl mx-auto px-6 relative">
         <div class="flex flex-wrap items-center">
           <div class="w-full self-center px-4 lg:w-1/2">
+            <div class="mono reveal text-sm text-slate-500 mb-4"><span class="text-blue-600">In [1]:</span> aldi.introduce()</div>
             <span
               class="reveal inline-block py-1 px-4 rounded-full bg-blue-100 text-blue-700 text-sm font-semibold mb-4"
             >
@@ -1316,6 +1410,58 @@
             <span class="inline-block mb-4 text-xs font-semibold text-slate-600 bg-slate-200 px-3 py-1 rounded-full">Tools</span>
             <h4 class="text-lg font-bold text-blue-950 mb-1">Git &amp; GitHub</h4>
             <p class="text-sm text-slate-500">Version control &amp; collaboration</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== PLAYGROUND ========== -->
+    <section id="playground" class="py-24 bg-white">
+      <div class="max-w-6xl mx-auto px-6">
+        <div class="text-center mb-10 reveal">
+          <h2 class="text-blue-600 font-bold uppercase tracking-widest text-sm">Playground</h2>
+          <h3 class="text-3xl font-bold text-blue-950 mt-2">Rock Paper Scissors vs My Cat</h3>
+          <p class="text-slate-500 mt-4 max-w-xl mx-auto">
+            Play with your real hand through computer vision, or just tap a button.
+            The cat studies your past moves and tries to guess the next one.
+          </p>
+        </div>
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+          <div class="pg-card lg:col-span-2 reveal relative overflow-hidden" id="rpsStage">
+            <div class="mono text-sm text-slate-500 flex justify-between">
+              <span>you: <b id="rpsScoreYou" class="text-blue-600">0</b></span>
+              <span>draw: <b id="rpsScoreDraw">0</b></span>
+              <span>cat: <b id="rpsScoreCat" class="text-blue-600">0</b></span>
+            </div>
+            <div class="rps-arena mt-6" id="rpsArena">
+              <div class="rps-side" id="rpsSideYou"><span class="rps-hand" id="rpsYou">✊</span><div class="mono text-xs text-slate-500 mt-2">you</div></div>
+              <span id="rpsFace">😼</span>
+              <div class="rps-side" id="rpsSideCat"><span class="rps-hand" id="rpsCat">✊</span><div class="mono text-xs text-slate-500 mt-2">cat</div></div>
+            </div>
+            <div id="rpsCall" class="mt-4" aria-live="polite">Pick your weapon!</div>
+            <div class="flex justify-center gap-4 mt-3">
+              <button type="button" class="rps-btn" data-move="0" aria-label="Rock">✊</button>
+              <button type="button" class="rps-btn" data-move="1" aria-label="Paper">✋</button>
+              <button type="button" class="rps-btn" data-move="2" aria-label="Scissors">✌️</button>
+            </div>
+          </div>
+          <div class="pg-card reveal" style="--d: 0.1s">
+            <div class="mono text-xs text-slate-500 mb-2">camera.detect_hand()</div>
+            <div id="rpsCam">
+              <video id="rpsVideo" playsinline muted></video>
+              <canvas id="rpsDraw"></canvas>
+              <div id="rpsCamHint">Camera is off. Your video stays on your device and is never uploaded.</div>
+              <div id="rpsSeen"></div>
+            </div>
+            <div class="flex flex-wrap gap-2 mt-3">
+              <button type="button" class="rps-main" id="rpsCamBtn">📷 Start camera</button>
+              <button type="button" class="rps-main" id="rpsShoot" disabled>✊ Shoot!</button>
+            </div>
+            <div class="mt-5 border-t border-slate-200 pt-4">
+              <div class="mono text-xs text-slate-500 mb-2">cat.predict(your_next_move)</div>
+              <div id="rpsProbs" class="space-y-2 text-slate-500"></div>
+              <p class="text-xs text-slate-400 mt-3">A small Markov chain that learns which move you tend to play after your last one.</p>
+            </div>
           </div>
         </div>
       </div>
@@ -1938,6 +2084,7 @@
           <a href="#about" class="mobile-link">About</a>
           <a href="#experience" class="mobile-link">Experience</a>
           <a href="#tech-stack" class="mobile-link">Skills</a>
+          <a href="#playground" class="mobile-link">Playground</a>
           <a href="#projects" class="mobile-link">Projects</a>
           <a href="#publications" class="mobile-link">Publications</a>
           <a href="#writing" class="mobile-link">Writing</a>
@@ -2153,6 +2300,7 @@
           about: ["Psst… he loves data 📊", "Fun fact: GPA 3.92 😼"],
           experience: ["Hardworking human 💼", "Look at that career path!"],
           "tech-stack": ["So many tools 🛠️", "Python is my favorite (sssnake)"],
+          playground: ["Fight me! ✊✋✌️", "I know your next move 😼"],
           projects: ["Ooh, shiny projects ✨", "Click one, I dare you"],
           publications: ["Big brain energy 🧠", "Three whole papers!"],
           writing: ["Tutorials! 📝", "Flask, but make it purr"],
@@ -2219,6 +2367,13 @@
         );
         const meows = ["Meow!", "Purrrr 😸", "Mrrp?", "Feed me data 🐟", "Nyaa~", "Hire Aldi! 😼"];
         let m = 0;
+        window.addEventListener("catsay", (e) => {
+          if (pendingLocks.size) return;
+          cat.classList.remove("sleeping");
+          cat.classList.add("typing");
+          say(e.detail, 2200);
+          setTimeout(() => cat.classList.remove("typing"), 900);
+        });
         window.addEventListener("lockchange", () => {
           if (pendingLocks.size) {
             cat.classList.add("beckon");
@@ -2236,7 +2391,7 @@
           window.addEventListener(ev, () => { lastInput = Date.now(); }, { passive: true })
         );
         const nextSection = () => {
-          const order = ["home", "about", "experience", "tech-stack", "projects", "publications", "writing", "contact"];
+          const order = ["home", "about", "experience", "tech-stack", "playground", "projects", "publications", "writing", "contact"];
           for (const id of order) {
             const el = document.getElementById(id);
             if (el && el.getBoundingClientRect().top > 120) return el;
@@ -2256,10 +2411,11 @@
           setTimeout(() => cat.classList.remove("zoom"), 2600);
           return true;
         };
+        const AUTO_SCROLL = false; // ubah ke true kalau kucing boleh men-scroll sendiri lagi
         const invites_ = ["Follow me! 🐾", "Come play with me! 🧶", "Zoomies! 🏃💨", "Psst, this way 👀", "Race you down there! 😼"];
         setInterval(() => {
           const now = Date.now();
-          if (document.hidden || reduceMotion || pendingLocks.size) return;
+          if (!AUTO_SCROLL || document.hidden || reduceMotion || pendingLocks.size) return;
           if (now < autoUntil || now - lastInput < 7000 || now - lastInvite < 12000 || invites >= 6) return;
           if (window.scrollY < 40 && now - lastInput < 9000) return; // let people read the hero first
           if (leadWalk(invites_[invites % invites_.length])) { invites++; lastInvite = now; }
@@ -2408,6 +2564,261 @@
         window.addEventListener("resize", place);
         place();
         setTimeout(() => { if (!pendingLocks.size) say("Hi, I'm Aldi's cat 🐾", 3200); }, 1800);
+      })();
+
+      // ---------- Theme ----------
+      (() => {
+        const btn = document.getElementById("themeBtn");
+        const root = document.documentElement;
+        const paint = () => (btn.textContent = root.classList.contains("dark") ? "☀️" : "🌙");
+        btn.addEventListener("click", () => {
+          const dark = root.classList.toggle("dark");
+          try { localStorage.setItem("theme", dark ? "dark" : "light"); } catch (e) {}
+          paint();
+          window.dispatchEvent(new CustomEvent("catsay", { detail: dark ? "Lights off… cozy 🌙" : "Bright! My eyes! ☀️" }));
+        });
+        paint();
+      })();
+
+      // ---------- Notebook cells ----------
+      (() => {
+        const cells = [
+          ["about", "aldi.about()"], ["experience", "df = aldi.experience(sort='latest')"],
+          ["tech-stack", "import skills"], ["playground", "cat.play('rock_paper_scissors')"],
+          ["projects", "aldi.projects.show()"], ["publications", "papers.head()"],
+          ["writing", "medium.fetch(latest=5)"], ["contact", "aldi.say_hello()"],
+        ];
+        let count = 1;
+        const run = (sec, bar) => {
+          bar.classList.add("running");
+          bar.querySelector(".cell-in").textContent = "In [*]:";
+          bar.querySelector(".cell-out").textContent = "running…";
+          const t = 350 + Math.random() * 500;
+          setTimeout(() => {
+            bar.classList.remove("running");
+            bar.querySelector(".cell-in").textContent = "In [" + ++count + "]:";
+            bar.querySelector(".cell-out").textContent = "✓ " + (t / 1000).toFixed(1) + "s";
+          }, reduceMotion ? 0 : t);
+        };
+        const replay = (sec) => {
+          const els = Array.from(sec.querySelectorAll(".reveal.in")).filter((e) => !e.contains(sec.querySelector(".cell-bar")));
+          els.forEach((e) => e.classList.remove("in"));
+          void sec.offsetWidth;
+          setTimeout(() => els.forEach((e) => e.classList.add("in")), 120);
+        };
+        const cellIO = new IntersectionObserver(
+          (es) => es.forEach((e) => {
+            if (!e.isIntersecting) return;
+            cellIO.unobserve(e.target);
+            run(e.target.closest("section"), e.target);
+          }),
+          { rootMargin: "0px 0px -10% 0px" }
+        );
+        cells.forEach(([id, code]) => {
+          const sec = document.getElementById(id);
+          const box = sec && sec.querySelector(":scope > div");
+          if (!box) return;
+          const bar = document.createElement("div");
+          bar.className = "cell-bar";
+          bar.innerHTML = '<span class="cell-in">In [ ]:</span><span class="cell-code"></span><span class="cell-out"></span><button type="button" class="cell-run">▶ Run</button>';
+          bar.querySelector(".cell-code").textContent = code;
+          const host = box.querySelector(":scope > .lockable") ? box.firstElementChild : box;
+          host.prepend(bar);
+          bar.querySelector(".cell-run").addEventListener("click", () => {
+            run(sec, bar);
+            replay(sec);
+            window.dispatchEvent(new CustomEvent("catsay", { detail: "Running cell… ⌨️" }));
+          });
+          cellIO.observe(bar);
+        });
+      })();
+
+      // ---------- Playground: rock paper scissors ----------
+      (() => {
+        const $ = (id) => document.getElementById(id);
+        if (!$("rpsArena")) return;
+        const ICON = ["✊", "✋", "✌️"], NAME = ["Rock", "Paper", "Scissors"];
+        const GESTURE = { Closed_Fist: 0, Open_Palm: 1, Victory: 2 };
+        const arena = $("rpsArena"), call = $("rpsCall"), face = $("rpsFace");
+        const buttons = Array.from(document.querySelectorAll(".rps-btn"));
+        const counts = [[0, 0, 0], [0, 0, 0], [0, 0, 0]];
+        const score = { you: 0, cat: 0, draw: 0 };
+        let last = null, rounds = 0, busy = false;
+        const wait = (ms) => new Promise((r) => setTimeout(r, reduceMotion ? Math.min(ms, 150) : ms));
+        const catSay = (t) => window.dispatchEvent(new CustomEvent("catsay", { detail: t }));
+        // probability of the player's next move, learned from their history
+        const predict = () => {
+          const row = last === null ? [0, 0, 0] : counts[last];
+          const total = row[0] + row[1] + row[2] + 3;
+          return row.map((n) => (n + 1) / total);
+        };
+        const showProbs = () => {
+          $("rpsProbs").innerHTML = predict()
+            .map((p, i) => '<div class="rps-prob"><span>' + ICON[i] + '</span><span><i style="width:' + Math.round(p * 100) + '%"></i></span><span>' + Math.round(p * 100) + "%</span></div>")
+            .join("");
+        };
+        // decided from past rounds only, before it sees the current move
+        const catMove = () => {
+          const p = predict();
+          if (rounds < 3 || Math.random() < 0.25) return Math.floor(Math.random() * 3);
+          return (p.indexOf(Math.max(...p)) + 1) % 3;
+        };
+        const shout = (text) => {
+          call.textContent = text;
+          call.classList.remove("pop");
+          void call.offsetWidth;
+          call.classList.add("pop");
+        };
+        const party = () => {
+          for (let i = 0; i < 18; i++) {
+            const el = document.createElement("span");
+            el.className = "rps-confetti";
+            el.textContent = ["🎉", "✨", "⭐", "💙", "🐟"][i % 5];
+            const a = (Math.PI * 2 * i) / 18, d = 130 + Math.random() * 110;
+            el.style.setProperty("--dx", Math.cos(a) * d + "px");
+            el.style.setProperty("--dy", Math.sin(a) * d + "px");
+            el.style.setProperty("--rt", Math.random() * 500 - 250 + "deg");
+            $("rpsStage").appendChild(el);
+            setTimeout(() => el.remove(), 1400);
+          }
+        };
+        const lock = (v) => {
+          busy = v;
+          buttons.forEach((b) => (b.disabled = v));
+          $("rpsShoot").disabled = v || !stream;
+        };
+        const play = async (getMove) => {
+          if (busy) return;
+          lock(true);
+          const cat = catMove();
+          ["rpsSideYou", "rpsSideCat"].forEach((id) => $(id).classList.remove("win", "lose"));
+          $("rpsYou").textContent = $("rpsCat").textContent = "✊";
+          arena.classList.remove("reveal-hands", "shaking");
+          void arena.offsetWidth;
+          arena.classList.add("shaking");
+          face.textContent = "🤔";
+          for (const word of ["Rock…", "Paper…", "Scissors…"]) { shout(word); await wait(450); }
+          shout("SHOOT!");
+          const you = await getMove();
+          arena.classList.remove("shaking");
+          if (you === null) {
+            shout("I couldn't read your hand 🙈 Try again");
+            face.textContent = "😿";
+            lock(false);
+            return;
+          }
+          $("rpsYou").textContent = ICON[you];
+          $("rpsCat").textContent = ICON[cat];
+          arena.classList.add("reveal-hands");
+          const result = (you - cat + 3) % 3; // 0 draw, 1 you win, 2 cat wins
+          if (result === 0) { score.draw++; shout("Draw! " + NAME[you] + " vs " + NAME[cat]); face.textContent = "😾"; catSay("Copycat! 😾"); }
+          else if (result === 1) {
+            score.you++; shout("You win! 🎉"); face.textContent = "🙀"; party();
+            $("rpsSideYou").classList.add("win"); $("rpsSideCat").classList.add("lose"); catSay("No way!! 🙀");
+          } else {
+            score.cat++; shout("Cat wins! 😹"); face.textContent = "😹";
+            $("rpsSideCat").classList.add("win"); $("rpsSideYou").classList.add("lose"); catSay("Too easy, human 😹");
+          }
+          face.classList.remove("pop"); void face.offsetWidth; face.classList.add("pop");
+          $("rpsScoreYou").textContent = score.you;
+          $("rpsScoreCat").textContent = score.cat;
+          $("rpsScoreDraw").textContent = score.draw;
+          if (last !== null) counts[last][you]++;
+          last = you;
+          rounds++;
+          showProbs();
+          lock(false);
+        };
+        buttons.forEach((b) => b.addEventListener("click", () => play(async () => +b.dataset.move)));
+
+        // ----- computer vision: MediaPipe gesture recognizer, downloaded only on demand -----
+        const video = $("rpsVideo"), canvas = $("rpsDraw"), hint = $("rpsCamHint"), seen = $("rpsSeen");
+        const CDN = "https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.14";
+        let recognizer = null, stream = null, raf = 0, current = null, starting = false;
+        const loadModel = async () => {
+          if (recognizer) return;
+          const vision = await import(CDN + "/vision_bundle.mjs");
+          const files = await vision.FilesetResolver.forVisionTasks(CDN + "/wasm");
+          recognizer = await vision.GestureRecognizer.createFromOptions(files, {
+            baseOptions: { modelAssetPath: "https://storage.googleapis.com/mediapipe-models/gesture_recognizer/gesture_recognizer/float16/1/gesture_recognizer.task" },
+            runningMode: "VIDEO",
+            numHands: 1,
+          });
+        };
+        let lastTime = -1;
+        const loop = () => {
+          if (!stream) return;
+          if (video.readyState >= 2 && video.currentTime !== lastTime) {
+            lastTime = video.currentTime;
+            const res = recognizer.recognizeForVideo(video, performance.now());
+            if (canvas.width !== video.videoWidth) { canvas.width = video.videoWidth; canvas.height = video.videoHeight; }
+            const ctx = canvas.getContext("2d");
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            const pts = res.landmarks && res.landmarks[0];
+            if (pts) {
+              const xs = pts.map((q) => q.x * canvas.width), ys = pts.map((q) => q.y * canvas.height);
+              ctx.strokeStyle = "#60a5fa"; ctx.lineWidth = 3;
+              ctx.strokeRect(Math.min(...xs) - 12, Math.min(...ys) - 12, Math.max(...xs) - Math.min(...xs) + 24, Math.max(...ys) - Math.min(...ys) + 24);
+              ctx.fillStyle = "#fff";
+              xs.forEach((x, i) => { ctx.beginPath(); ctx.arc(x, ys[i], 4, 0, Math.PI * 2); ctx.fill(); });
+            }
+            const g = res.gestures && res.gestures[0] && res.gestures[0][0];
+            current = g && g.categoryName in GESTURE ? GESTURE[g.categoryName] : null;
+            seen.textContent = current !== null ? ICON[current] + " " + NAME[current] + " " + Math.round(g.score * 100) + "%" : pts ? "hand found, show ✊ ✋ ✌️" : "show your hand";
+            if (current !== null && !busy) $("rpsYou").textContent = ICON[current];
+          }
+          raf = requestAnimationFrame(loop);
+        };
+        const stopCam = () => {
+          if (stream) stream.getTracks().forEach((t) => t.stop());
+          stream = null; current = null;
+          cancelAnimationFrame(raf);
+          video.srcObject = null;
+          canvas.getContext("2d").clearRect(0, 0, canvas.width, canvas.height);
+          seen.textContent = "";
+          hint.style.display = "";
+          hint.textContent = "Camera is off. Your video stays on your device and is never uploaded.";
+          $("rpsCamBtn").textContent = "📷 Start camera";
+          $("rpsShoot").disabled = true;
+        };
+        $("rpsCamBtn").addEventListener("click", async () => {
+          if (stream) return stopCam();
+          if (starting) return;
+          starting = true;
+          $("rpsCamBtn").disabled = true;
+          try {
+            hint.textContent = "Loading the vision model… (first time takes a moment)";
+            await loadModel();
+            hint.textContent = "Please allow camera access";
+            stream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: "user", width: 640, height: 480 }, audio: false });
+            video.srcObject = stream;
+            await video.play();
+            hint.style.display = "none";
+            $("rpsCamBtn").textContent = "⏹ Stop camera";
+            $("rpsShoot").disabled = false;
+            loop();
+          } catch (err) {
+            stopCam();
+            hint.textContent = "Camera or model unavailable. You can still play with the buttons.";
+          }
+          starting = false;
+          $("rpsCamBtn").disabled = false;
+        });
+        // sample a few frames after SHOOT and take the most frequent gesture
+        $("rpsShoot").addEventListener("click", () =>
+          play(async () => {
+            const votes = [0, 0, 0];
+            for (let i = 0; i < 8; i++) {
+              await new Promise((r) => setTimeout(r, 90));
+              if (current !== null) votes[current]++;
+            }
+            const best = Math.max(...votes);
+            return best >= 2 ? votes.indexOf(best) : null;
+          })
+        );
+        // turn the camera off when the visitor scrolls away
+        new IntersectionObserver((es) => es.forEach((e) => { if (!e.isIntersecting && stream) stopCam(); })).observe($("playground"));
+        showProbs();
       })();
     </script>
   </body>
